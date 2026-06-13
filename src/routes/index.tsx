@@ -4,7 +4,8 @@ import { ArrowRight, Sparkles, Truck, ShieldCheck, RefreshCw } from "lucide-reac
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
-import heroBanner from "@/assets/hero-banner.jpg";
+import heroDesktop from "@/assets/hero-desktop.png.asset.json";
+import heroMobile from "@/assets/hero-mobile.png.asset.json";
 import featuredImg from "@/assets/featured-collection.jpg";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
