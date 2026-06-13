@@ -19,7 +19,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <>
+    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <button className="lg:hidden p-2 -ml-2" onClick={() => setOpen(true)} aria-label="Menu">
@@ -67,36 +68,38 @@ export function Header() {
           ))}
         </nav>
       </div>
-
-      {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
-          <div className="absolute left-0 top-0 h-full w-72 bg-background p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-8">
-              <img src={logoAsset.url} alt="Sitare Wargi" className="h-8" />
-              <button onClick={() => setOpen(false)} aria-label="Close">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <nav className="flex flex-col gap-5">
-              {nav.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to as string}
-                  params={"params" in item ? (item.params as Record<string, string>) : undefined}
-                  onClick={() => setOpen(false)}
-                  className="text-sm font-medium tracking-wider uppercase"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Link to="/auth" onClick={() => setOpen(false)} className="text-sm font-medium tracking-wider uppercase pt-4 border-t">
-                Account
-              </Link>
-            </nav>
-          </div>
-        </div>
-      )}
     </header>
+
+    {/* Mobile drawer - rendered outside sticky header to avoid stacking context issues */}
+    {open && (
+      <div className="fixed inset-0 z-[100] lg:hidden">
+        <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+        <div className="absolute left-0 top-0 h-full w-72 max-w-[80vw] bg-background p-6 shadow-2xl overflow-y-auto">
+          <div className="flex justify-between items-center mb-8">
+            <img src={logoAsset.url} alt="Sitare Wargi" className="h-8" />
+            <button onClick={() => setOpen(false)} aria-label="Close">
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <nav className="flex flex-col gap-5">
+            {nav.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to as string}
+                params={"params" in item ? (item.params as Record<string, string>) : undefined}
+                onClick={() => setOpen(false)}
+                className="text-sm font-medium tracking-wider uppercase"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/auth" onClick={() => setOpen(false)} className="text-sm font-medium tracking-wider uppercase pt-4 border-t">
+              Account
+            </Link>
+          </nav>
+        </div>
+      </div>
+    )}
+    </>
   );
 }
