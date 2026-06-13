@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Sitare Wargi — Premium Indian Ethnic Wear" },
       { property: "og:description", content: "Luxury Indian fashion crafted for the modern woman." },
     ],
-    links: [{ rel: "preload", as: "image", href: heroBanner, fetchPriority: "high" } as any],
+    links: [{ rel: "preload", as: "image", href: heroDesktop.url, fetchPriority: "high" } as any],
   }),
   component: Home,
 });
