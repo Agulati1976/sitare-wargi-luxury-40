@@ -26,13 +26,13 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <img src={img} alt={product.name} loading="lazy" className="product-card-img absolute inset-0 h-full w-full object-cover" />
           <img src={img2} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           {discount && (
-            <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full">
+            <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] max-sm:text-[8px] font-bold tracking-widest uppercase px-3 py-1.5 max-sm:px-2 max-sm:py-1 rounded-full">
               {discount}% Off
             </span>
           )}
           <button
             onClick={(e) => { e.preventDefault(); }}
-            className="absolute top-3 right-3 h-9 w-9 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center shadow-sm hover:shadow-md hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+            className="absolute top-3 right-3 h-9 w-9 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
             aria-label="Wishlist"
           >
             <Heart className="h-4 w-4" />
