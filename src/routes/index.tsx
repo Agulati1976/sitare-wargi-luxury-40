@@ -65,33 +65,21 @@ function Home() {
 
   return (
     <SiteLayout>
-      {/* HERO */}
-      <section className="relative bg-blush overflow-hidden">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-center gap-8 px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-          <div className="fade-up order-2 lg:order-1 max-w-lg">
-            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-4 flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5" /> Festive Collection 2026
-            </p>
-            <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-foreground">
-              Where Every Woman <em className="text-primary not-italic">Shines</em> Like a Star
-            </h1>
-            <p className="mt-6 text-base text-muted-foreground leading-relaxed">
-              Handcrafted Indian ethnic wear, from everyday elegance to festive grandeur. Discover the new Sitare Wargi edit.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/shop" className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-secondary-foreground transition-colors">
-                Shop the Collection
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link to="/shop/$slug" params={{ slug: "sarees" }} className="inline-flex items-center gap-2 border border-foreground/20 px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:border-gold hover:text-gold transition-colors">
-                Explore Sarees
-              </Link>
-            </div>
-          </div>
-          <div className="order-1 lg:order-2 relative">
-            <img src={heroBanner} alt="Sitare Wargi festive collection" width={1920} height={1080} className="w-full h-[420px] lg:h-[600px] object-cover shadow-luxury" fetchPriority="high" />
-          </div>
-        </div>
+      {/* HERO — banner only (responsive desktop/mobile) */}
+      <section className="relative">
+        <Link to="/shop" aria-label="Shop the Floral Grace Co-ord Set" className="block">
+          <picture>
+            <source media="(max-width: 767px)" srcSet={heroMobile.url} />
+            <img
+              src={heroDesktop.url}
+              alt="Floral Grace Co-ord Set — Sitare Wargi"
+              width={1920}
+              height={1080}
+              className="w-full h-auto block"
+              fetchPriority="high"
+            />
+          </picture>
+        </Link>
       </section>
 
       {/* TRUST STRIP */}
@@ -114,19 +102,35 @@ function Home() {
         </div>
       </section>
 
-      {/* SHOP BY CATEGORY */}
+      {/* SHOP BY COLLECTION — editorial tile grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Shop by Category</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Curated Collections</h2>
+          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Shop by Collection</p>
+          <h2 className="font-heading text-4xl sm:text-5xl">Explore Our World</h2>
+          <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">From everyday grace to festive grandeur — find your edit.</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
           {CATEGORIES.map((c) => (
-            <Link key={c.slug} to="/shop/$slug" params={{ slug: c.slug }} className="group block">
-              <div className="aspect-square overflow-hidden bg-muted rounded-full">
-                <img src={c.image} alt={c.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <Link
+              key={c.slug}
+              to="/shop/$slug"
+              params={{ slug: c.slug }}
+              className="group relative block aspect-square overflow-hidden bg-muted"
+            >
+              <img
+                src={c.image}
+                alt={c.name}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                <div className="inline-block bg-black/35 backdrop-blur-sm px-4 py-2">
+                  <p className="text-background text-xs sm:text-sm tracking-[0.3em] uppercase font-medium">
+                    {c.name}
+                  </p>
+                </div>
               </div>
-              <p className="mt-4 text-center text-sm font-medium tracking-wider uppercase group-hover:text-primary transition-colors">{c.name}</p>
             </Link>
           ))}
         </div>
