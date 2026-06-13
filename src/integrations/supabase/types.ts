@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      addresses: {
+        Row: {
+          city: string
+          country: string
+          created_at: string
+          customer_id: string | null
+          full_name: string | null
+          id: string
+          is_default: boolean
+          line1: string
+          line2: string | null
+          phone: string | null
+          pincode: string
+          state: string
+        }
+        Insert: {
+          city: string
+          country?: string
+          created_at?: string
+          customer_id?: string | null
+          full_name?: string | null
+          id?: string
+          is_default?: boolean
+          line1: string
+          line2?: string | null
+          phone?: string | null
+          pincode: string
+          state: string
+        }
+        Update: {
+          city?: string
+          country?: string
+          created_at?: string
+          customer_id?: string | null
+          full_name?: string | null
+          id?: string
+          is_default?: boolean
+          line1?: string
+          line2?: string | null
+          phone?: string | null
+          pincode?: string
+          state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "addresses_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           created_at: string
@@ -47,6 +100,342 @@ export type Database = {
         }
         Relationships: []
       }
+      customers: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          marketing_opt_in: boolean
+          notes: string | null
+          phone: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id?: string
+          marketing_opt_in?: boolean
+          notes?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          marketing_opt_in?: boolean
+          notes?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string | null
+          name: string
+          order_id: string
+          price: number
+          product_id: string | null
+          quantity: number
+          sku: string | null
+          variant_id: string | null
+          variant_label: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          order_id: string
+          price: number
+          product_id?: string | null
+          quantity: number
+          sku?: string | null
+          variant_id?: string | null
+          variant_label?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          order_id?: string
+          price?: number
+          product_id?: string | null
+          quantity?: number
+          sku?: string | null
+          variant_id?: string | null
+          variant_label?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          billing_address: Json | null
+          cancelled_at: string | null
+          created_at: string
+          currency: string
+          customer_id: string | null
+          delivered_at: string | null
+          discount: number
+          email: string
+          fulfillment_status: Database["public"]["Enums"]["fulfillment_status"]
+          id: string
+          notes: string | null
+          order_number: string
+          paid_at: string | null
+          payment_method: string | null
+          payment_status: Database["public"]["Enums"]["payment_status"]
+          phone: string | null
+          shipped_at: string | null
+          shipping: number
+          shipping_address: Json | null
+          status: Database["public"]["Enums"]["order_status"]
+          subtotal: number
+          tax: number
+          total: number
+          tracking_number: string | null
+          tracking_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          billing_address?: Json | null
+          cancelled_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_id?: string | null
+          delivered_at?: string | null
+          discount?: number
+          email: string
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          id?: string
+          notes?: string | null
+          order_number?: string
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          phone?: string | null
+          shipped_at?: string | null
+          shipping?: number
+          shipping_address?: Json | null
+          status?: Database["public"]["Enums"]["order_status"]
+          subtotal?: number
+          tax?: number
+          total?: number
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          billing_address?: Json | null
+          cancelled_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_id?: string | null
+          delivered_at?: string | null
+          discount?: number
+          email?: string
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
+          id?: string
+          notes?: string | null
+          order_number?: string
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          phone?: string | null
+          shipped_at?: string | null
+          shipping?: number
+          shipping_address?: Json | null
+          status?: Database["public"]["Enums"]["order_status"]
+          subtotal?: number
+          tax?: number
+          total?: number
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_option_values: {
+        Row: {
+          id: string
+          option_id: string
+          position: number
+          value: string
+        }
+        Insert: {
+          id?: string
+          option_id: string
+          position?: number
+          value: string
+        }
+        Update: {
+          id?: string
+          option_id?: string
+          position?: number
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_option_values_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "product_options"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_options: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          position: number
+          product_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          position?: number
+          product_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_options_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variant_options: {
+        Row: {
+          option_value_id: string
+          variant_id: string
+        }
+        Insert: {
+          option_value_id: string
+          variant_id: string
+        }
+        Update: {
+          option_value_id?: string
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variant_options_option_value_id_fkey"
+            columns: ["option_value_id"]
+            isOneToOne: false
+            referencedRelation: "product_option_values"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_variant_options_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          compare_at_price: number | null
+          created_at: string
+          id: string
+          image_url: string | null
+          is_active: boolean
+          position: number
+          price: number
+          product_id: string
+          sku: string | null
+          stock: number
+          updated_at: string
+        }
+        Insert: {
+          compare_at_price?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          position?: number
+          price: number
+          product_id: string
+          sku?: string | null
+          stock?: number
+          updated_at?: string
+        }
+        Update: {
+          compare_at_price?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          position?: number
+          price?: number
+          product_id?: string
+          sku?: string | null
+          stock?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           care_instructions: string | null
@@ -62,11 +451,17 @@ export type Database = {
           is_bestseller: boolean
           is_featured: boolean
           is_new_arrival: boolean
+          meta_description: string | null
+          meta_title: string | null
           name: string
           price: number
           sizes: string[]
+          sku: string | null
           slug: string
+          status: string
           stock: number
+          tags: string[]
+          track_inventory: boolean
           updated_at: string
         }
         Insert: {
@@ -83,11 +478,17 @@ export type Database = {
           is_bestseller?: boolean
           is_featured?: boolean
           is_new_arrival?: boolean
+          meta_description?: string | null
+          meta_title?: string | null
           name: string
           price: number
           sizes?: string[]
+          sku?: string | null
           slug: string
+          status?: string
           stock?: number
+          tags?: string[]
+          track_inventory?: boolean
           updated_at?: string
         }
         Update: {
@@ -104,11 +505,17 @@ export type Database = {
           is_bestseller?: boolean
           is_featured?: boolean
           is_new_arrival?: boolean
+          meta_description?: string | null
+          meta_title?: string | null
           name?: string
           price?: number
           sizes?: string[]
+          sku?: string | null
           slug?: string
+          status?: string
           stock?: number
+          tags?: string[]
+          track_inventory?: boolean
           updated_at?: string
         }
         Relationships: [
@@ -158,6 +565,15 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "customer"
+      fulfillment_status: "unfulfilled" | "partial" | "fulfilled"
+      order_status:
+        | "pending"
+        | "paid"
+        | "shipped"
+        | "delivered"
+        | "cancelled"
+        | "refunded"
+      payment_status: "pending" | "paid" | "failed" | "refunded"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -286,6 +702,16 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "customer"],
+      fulfillment_status: ["unfulfilled", "partial", "fulfilled"],
+      order_status: [
+        "pending",
+        "paid",
+        "shipped",
+        "delivered",
+        "cancelled",
+        "refunded",
+      ],
+      payment_status: ["pending", "paid", "failed", "refunded"],
     },
   },
 } as const
