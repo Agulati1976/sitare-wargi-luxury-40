@@ -3,6 +3,9 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 export type CartItem = {
   id: string;
   productId: string;
+  variantId?: string | null;
+  variantLabel?: string | null;
+  sku?: string | null;
   name: string;
   price: number;
   image: string;
@@ -40,7 +43,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items]);
 
   const addItem: CartCtx["addItem"] = (item) => {
-    const id = `${item.productId}-${item.size ?? "default"}`;
+    const id = `${item.productId}-${item.variantId ?? item.size ?? "default"}`;
     setItems((prev) => {
       const existing = prev.find((p) => p.id === id);
       if (existing) {
