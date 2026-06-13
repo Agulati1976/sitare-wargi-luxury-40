@@ -32,7 +32,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           )}
           <button
             onClick={(e) => { e.preventDefault(); }}
-            className="absolute top-3 right-3 h-9 w-9 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center shadow-sm hover:shadow-md hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+            className="absolute top-3 right-3 h-9 w-9 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
             aria-label="Wishlist"
           >
             <Heart className="h-4 w-4" />
