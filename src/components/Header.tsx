@@ -1,0 +1,102 @@
+import { Link } from "@tanstack/react-router";
+import { Heart, Search, ShoppingBag, User, Menu, X } from "lucide-react";
+import { useState } from "react";
+import logoAsset from "@/assets/logo.png.asset.json";
+import { useCart } from "@/lib/cart";
+
+const nav = [
+  { label: "New Arrivals", to: "/shop", search: { sort: "new" } },
+  { label: "Suits", to: "/shop/$slug", params: { slug: "suits" } },
+  { label: "Co-ord Sets", to: "/shop/$slug", params: { slug: "co-ord-sets" } },
+  { label: "Sarees", to: "/shop/$slug", params: { slug: "sarees" } },
+  { label: "Dresses", to: "/shop/$slug", params: { slug: "dresses" } },
+  { label: "Kurtis", to: "/shop/$slug", params: { slug: "kurtis" } },
+  { label: "Dupattas", to: "/shop/$slug", params: { slug: "dupattas" } },
+];
+
+export function Header() {
+  const { count } = useCart();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          <button className="lg:hidden p-2 -ml-2" onClick={() => setOpen(true)} aria-label="Menu">
+            <Menu className="h-5 w-5" />
+          </button>
+
+          <div className="hidden lg:flex items-center gap-6 flex-1">
+            <button aria-label="Search" className="text-foreground hover:text-primary transition-colors">
+              <Search className="h-5 w-5" />
+            </button>
+          </div>
+
+          <Link to="/" className="flex-shrink-0">
+            <img src={logoAsset.url} alt="Sitare Wargi" className="h-10 sm:h-12 w-auto" />
+          </Link>
+
+          <div className="flex items-center gap-4 sm:gap-5 flex-1 justify-end">
+            <Link to="/auth" aria-label="Account" className="hidden sm:block hover:text-primary transition-colors">
+              <User className="h-5 w-5" />
+            </Link>
+            <button aria-label="Wishlist" className="hover:text-primary transition-colors">
+              <Heart className="h-5 w-5" />
+            </button>
+            <Link to="/cart" aria-label="Cart" className="relative hover:text-primary transition-colors">
+              <ShoppingBag className="h-5 w-5" />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-semibold rounded-full h-5 w-5 flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+
+        <nav className="hidden lg:flex items-center justify-center gap-10 pb-4 -mt-2">
+          {nav.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to as string}
+              params={"params" in item ? (item.params as Record<string, string>) : undefined}
+              className="luxury-link text-[13px] font-medium tracking-[0.12em] uppercase text-foreground/80"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      {/* Mobile drawer */}
+      {open && (
+        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
+          <div className="absolute left-0 top-0 h-full w-72 bg-background p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-8">
+              <img src={logoAsset.url} alt="Sitare Wargi" className="h-8" />
+              <button onClick={() => setOpen(false)} aria-label="Close">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-5">
+              {nav.map((item) => (
+                <Link
+                  key={item.label}
+                  to={item.to as string}
+                  params={"params" in item ? (item.params as Record<string, string>) : undefined}
+                  onClick={() => setOpen(false)}
+                  className="text-sm font-medium tracking-wider uppercase"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link to="/auth" onClick={() => setOpen(false)} className="text-sm font-medium tracking-wider uppercase pt-4 border-t">
+                Account
+              </Link>
+            </nav>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
