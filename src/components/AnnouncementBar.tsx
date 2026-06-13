@@ -7,7 +7,7 @@ const messages = [
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-foreground text-background text-xs tracking-[0.15em] uppercase py-2.5 overflow-hidden">
+    <div className="bg-primary text-primary-foreground text-xs tracking-[0.15em] uppercase py-2.5 overflow-hidden">
       <div className="marquee whitespace-nowrap">
         {[...messages, ...messages].map((m, i) => (
           <span key={i} className="px-8 inline-flex items-center gap-2">
