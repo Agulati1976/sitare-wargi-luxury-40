@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               e.preventDefault();
               addItem({ productId: product.id, name: product.name, slug: product.slug, price: product.price, image: img });
             }}
-            className="absolute bottom-3 left-3 right-3 bg-foreground/95 backdrop-blur-sm text-background py-2.5 text-[11px] tracking-[0.18em] font-medium uppercase rounded-lg translate-y-[120%] group-hover:translate-y-0 transition-transform duration-500 ease-out flex items-center justify-center gap-2 hover:bg-primary"
+            className="hidden md:flex absolute bottom-3 left-3 right-3 bg-foreground/95 backdrop-blur-sm text-background py-2.5 text-[11px] tracking-[0.18em] font-medium uppercase rounded-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out items-center justify-center gap-2 hover:bg-primary pointer-events-none group-hover:pointer-events-auto"
           >
             <ShoppingBag className="h-3.5 w-3.5" /> Add to Bag
           </button>
