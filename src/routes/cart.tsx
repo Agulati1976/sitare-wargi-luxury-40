@@ -67,10 +67,10 @@ function CartPage() {
                   <span>Total</span><span>{formatINR(grand)}</span>
                 </div>
               </div>
-              <button className="mt-6 w-full bg-primary text-primary-foreground py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-secondary-foreground transition-colors">
-                Checkout (Coming Soon)
-              </button>
-              <p className="text-xs text-muted-foreground text-center mt-4">Payment integration coming in next phase</p>
+              <Link to="/checkout" className="mt-6 w-full block text-center bg-primary text-primary-foreground py-4 text-xs tracking-[0.2em] uppercase font-medium hover:opacity-90 transition">
+                Checkout
+              </Link>
+              <p className="text-xs text-muted-foreground text-center mt-4">Cash on delivery available</p>
             </div>
           </div>
         )}
