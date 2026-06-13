@@ -18,7 +18,7 @@ export const listOrders = createServerFn({ method: "POST" })
       .select("id, order_number, email, status, payment_status, fulfillment_status, total, currency, created_at, customer_id, customers(full_name, email)")
       .order("created_at", { ascending: false })
       .limit(data.limit);
-    if (data.status && data.status !== "all") q = q.eq("status", data.status);
+    if (data.status && data.status !== "all") q = q.eq("status", data.status as "pending" | "paid" | "shipped" | "delivered" | "cancelled" | "refunded");
     if (data.search) {
       q = q.or(`order_number.ilike.%${data.search}%,email.ilike.%${data.search}%`);
     }
