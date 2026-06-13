@@ -230,14 +230,14 @@ function Home() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="py-20 bg-foreground text-background">
+      <section className="py-20 bg-primary text-primary-foreground">
         <div className="max-w-2xl mx-auto px-4 text-center">
           <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">Join the Sitare family</p>
           <h2 className="font-heading text-4xl sm:text-5xl">Be the first to shine</h2>
-          <p className="mt-4 text-background/70 text-sm">Get early access to collections, exclusive offers, and styling stories — straight to your inbox.</p>
+          <p className="mt-4 text-primary-foreground/70 text-sm">Get early access to collections, exclusive offers, and styling stories — straight to your inbox.</p>
           <form className="mt-8 flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" required placeholder="Your email address" className="flex-1 bg-background/10 border border-background/20 px-5 py-4 text-sm placeholder:text-background/50 focus:outline-none focus:border-gold" />
-            <button type="submit" className="bg-gold text-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary hover:text-primary-foreground transition-colors">Subscribe</button>
+            <input type="email" required placeholder="Your email address" className="flex-1 bg-white/10 border border-white/20 px-5 py-4 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:border-gold" />
+            <button type="submit" className="bg-gold text-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-primary transition-colors">Subscribe</button>
           </form>
         </div>
       </section>
