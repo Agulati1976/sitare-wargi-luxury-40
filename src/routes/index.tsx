@@ -156,14 +156,19 @@ function Home() {
 
       {/* FEATURED COLLECTION BANNER */}
       <section className="relative my-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden grid lg:grid-cols-2">
+        <div className="relative overflow-hidden rounded-2xl shadow-luxury grid lg:grid-cols-2">
           <img src={featuredImg} alt="Festive Edit" width={1600} height={900} loading="lazy" className="h-[400px] lg:h-[560px] w-full object-cover" />
-          <div className="bg-foreground text-background flex items-center justify-center p-10 lg:p-20">
-            <div className="max-w-md">
-              <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">The Festive Edit</p>
-              <h2 className="font-heading text-4xl lg:text-5xl leading-tight">Celebrate every moment in shimmer & grace.</h2>
-              <p className="mt-5 text-sm text-background/70 leading-relaxed">From mehendi mornings to sangeet nights — our festive collection is woven to make memories.</p>
-              <Link to="/shop" className="mt-8 inline-flex items-center gap-2 bg-gold text-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
+          <div className="bg-blush flex items-center justify-center p-10 lg:p-20 relative">
+            {/* Decorative gold accent line */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gold" />
+            <div className="absolute bottom-8 right-8 opacity-10">
+              <Sparkles className="h-24 w-24 text-gold" />
+            </div>
+            <div className="max-w-md text-center lg:text-left">
+              <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-4">The Festive Edit</p>
+              <h2 className="font-heading text-4xl lg:text-5xl leading-tight text-foreground">Celebrate every moment in shimmer & grace.</h2>
+              <p className="mt-5 text-sm text-muted-foreground leading-relaxed">From mehendi mornings to sangeet nights — our festive collection is woven to make memories.</p>
+              <Link to="/shop" className="mt-8 inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-foreground hover:text-background transition-colors rounded-sm">
                 Shop Festive <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
