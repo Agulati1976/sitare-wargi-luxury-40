@@ -74,7 +74,7 @@ export const updateOrder = createServerFn({ method: "POST" })
     if (data.tracking_number !== undefined) update.tracking_number = data.tracking_number;
     if (data.tracking_url !== undefined) update.tracking_url = data.tracking_url;
     if (data.notes !== undefined) update.notes = data.notes;
-    const { error } = await context.supabase.from("orders").update(update).eq("id", data.id);
+    const { error } = await (context.supabase.from("orders") as any).update(update).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
