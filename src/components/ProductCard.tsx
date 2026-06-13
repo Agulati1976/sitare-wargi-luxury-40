@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <img src={img} alt={product.name} loading="lazy" className="product-card-img absolute inset-0 h-full w-full object-cover" />
           <img src={img2} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           {discount && (
-            <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full">
+            <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] max-sm:text-[8px] font-bold tracking-widest uppercase px-3 py-1.5 max-sm:px-2 max-sm:py-1 rounded-full">
               {discount}% Off
             </span>
           )}
