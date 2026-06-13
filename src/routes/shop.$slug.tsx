@@ -62,7 +62,7 @@ function CategoryPage() {
     ? products.map((p) => ({ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }))
     : SAMPLES) as ProductCardData[];
 
-  const title = category?.name ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const title = category?.name ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
 
   return (
     <SiteLayout>
