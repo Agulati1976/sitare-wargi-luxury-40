@@ -2,10 +2,10 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { toast } from "sonner";
 import { SiteLayout } from "@/components/SiteLayout";
 import { useCart, formatINR } from "@/lib/cart";
 import { placeOrder } from "@/lib/checkout.functions";
+import { notify } from "@/lib/notify";
 import { CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
@@ -58,11 +58,11 @@ function CheckoutPage() {
       })),
     } }),
     onSuccess: (r) => {
-      toast.success(`Order #${r.order_number} placed!`);
+      notify.orderPlaced(r.order_number);
       clear();
       navigate({ to: "/", search: { ordered: r.order_number } as any });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Couldn't place order", e?.message ?? "Please try again in a moment."),
   });
 
   if (items.length === 0) {

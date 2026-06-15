@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { claimAdmin, checkIsAdmin } from "@/lib/admin.functions";
 import { ensureProductBucket } from "@/lib/admin/storage.functions";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { Menu } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
@@ -34,14 +34,14 @@ function AdminLayout() {
       setEmail(data.session.user.email ?? null);
       try {
         const r = await claim();
-        if (r.becameAdmin) toast.success("You're now the admin!");
+        if (r.becameAdmin) notify.success("You're now the admin!");
         const c = await check();
         setIsAdmin(c.isAdmin);
         if (c.isAdmin) {
           ensureBucket().catch(() => {});
         }
       } catch (e: any) {
-        toast.error(e.message);
+        notify.error("Something went wrong", e.message);
       } finally {
         setChecking(false);
       }

@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { ProductEditor, emptyForm, type ProductFormValue } from "@/components/admin/ProductEditor";
 import { upsertProduct } from "@/lib/admin/products.functions";
 import { listCategoriesAdmin } from "@/lib/admin/categories.functions";
@@ -31,11 +31,11 @@ function NewProductPage() {
       return await save({ data: payload as any });
     },
     onSuccess: (r) => {
-      toast.success("Product created");
+      notify.success("Product created");
       qc.invalidateQueries({ queryKey: ["admin-products"] });
       navigate({ to: "/admin/products/$id", params: { id: r.id } });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   return (

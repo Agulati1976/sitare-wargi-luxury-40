@@ -5,7 +5,7 @@ import { listProductsAdmin, deleteProduct, duplicateProduct } from "@/lib/admin/
 import { formatINR } from "@/lib/cart";
 import { Plus, Trash2, Copy, Search } from "lucide-react";
 import { useState, useMemo } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 
 export const Route = createFileRoute("/admin/products/")({
   component: ProductsListPage,
@@ -26,14 +26,14 @@ function ProductsListPage() {
 
   const deleteMut = useMutation({
     mutationFn: (id: string) => del({ data: { id } }),
-    onSuccess: () => { toast.success("Product deleted"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
-    onError: (e: any) => toast.error(e.message),
+    onSuccess: () => { notify.success("Product deleted"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   const dupMut = useMutation({
     mutationFn: (id: string) => dup({ data: { id } }),
-    onSuccess: () => { toast.success("Duplicated"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
-    onError: (e: any) => toast.error(e.message),
+    onSuccess: () => { notify.success("Duplicated"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   const filtered = useMemo(() => {

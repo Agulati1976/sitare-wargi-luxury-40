@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { useCart, formatINR } from "@/lib/cart";
+import { notify } from "@/lib/notify";
 
 export type ProductCardData = {
   id: string;
@@ -68,6 +69,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         onClick={(e) => {
           e.preventDefault();
           addItem({ productId: product.id, name: product.name, slug: product.slug, price: product.price, image: img });
+          notify.cart(product.name);
         }}
         className="mt-1 w-full border border-foreground/80 text-foreground py-2 sm:py-3 text-[9px] sm:text-xs tracking-[0.18em] sm:tracking-[0.22em] uppercase font-medium hover:bg-foreground hover:text-background transition-colors"
       >

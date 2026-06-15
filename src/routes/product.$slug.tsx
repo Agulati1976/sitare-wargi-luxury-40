@@ -5,7 +5,7 @@ import { Heart, ShoppingBag, Truck, RefreshCw, ShieldCheck, Minus, Plus } from "
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, formatINR } from "@/lib/cart";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 
 export const Route = createFileRoute("/product/$slug")({
@@ -56,7 +56,7 @@ function ProductPage() {
 
   const handleAdd = () => {
     if (sizes.length > 0 && !size) {
-      toast.error("Please select a size");
+      notify.error("Select a size", "Please choose a size before adding to bag.");
       return;
     }
     addItem({
@@ -68,7 +68,7 @@ function ProductPage() {
       size,
       quantity: qty,
     });
-    toast.success(`${display.name} added to bag`);
+    notify.cart(display.name, size);
   };
 
   if (isLoading) return <SiteLayout><div className="py-32 text-center text-muted-foreground">Loading…</div></SiteLayout>;

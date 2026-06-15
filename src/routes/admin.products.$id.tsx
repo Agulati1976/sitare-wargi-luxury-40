@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { ProductEditor, emptyForm, type ProductFormValue } from "@/components/admin/ProductEditor";
 import { upsertProduct, getProductAdmin } from "@/lib/admin/products.functions";
 import { listCategoriesAdmin } from "@/lib/admin/categories.functions";
@@ -85,11 +85,11 @@ function EditProductPage() {
       return await save({ data: payload as any });
     },
     onSuccess: () => {
-      toast.success("Saved");
+      notify.success("Saved");
       qc.invalidateQueries({ queryKey: ["admin-products"] });
       qc.invalidateQueries({ queryKey: ["admin-product", id] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   if (isLoading) return <div className="p-8 text-muted-foreground">Loading…</div>;
