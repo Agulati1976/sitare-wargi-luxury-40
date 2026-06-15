@@ -150,7 +150,7 @@ export function ProductEditor({
         </Card>
 
         <Card title="Media">
-          <ImageUploader images={value.images} onChange={(imgs) => set("images", imgs)} />
+          <ImageUploader images={value.images} slug={value.slug || value.name} onChange={(imgs) => set("images", imgs)} />
         </Card>
 
         <Card title="Pricing">
