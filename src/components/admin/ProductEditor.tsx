@@ -274,27 +274,61 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   );
 }
 
-function ImageUploader({ images, onChange }: { images: string[]; onChange: (i: string[]) => void }) {
+function ImageUploader({
+  images,
+  slug,
+  onChange,
+}: {
+  images: string[];
+  slug: string;
+  onChange: (i: string[]) => void;
+}) {
   const [uploading, setUploading] = useState(false);
+  const MAX_IMAGES = 8;
 
   async function handleFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
+    const remaining = MAX_IMAGES - images.length;
+    if (remaining <= 0) {
+      toast.error(`Maximum ${MAX_IMAGES} images per product`);
+      return;
+    }
+    const toUpload = Array.from(files).slice(0, remaining);
+    if (files.length > remaining) {
+      toast.warning(`Only uploading ${remaining} of ${files.length} files (limit ${MAX_IMAGES})`);
+    }
+
     setUploading(true);
     try {
       const urls: string[] = [];
-      for (const file of Array.from(files)) {
-        const ext = file.name.split(".").pop();
-        const path = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-        const { error } = await supabase.storage.from("product-images").upload(path, file);
-        if (error) throw error;
-        const { data } = supabase.storage.from("product-images").getPublicUrl(path);
-        urls.push(data.publicUrl);
+      for (const file of toUpload) {
+        const result = await uploadProductImage(file, slug);
+        if (result.success) {
+          urls.push(result.url);
+        } else {
+          toast.error(`${file.name}: ${result.error}`);
+        }
       }
-      onChange([...images, ...urls]);
-    } catch (e: any) {
-      toast.error(e.message ?? "Upload failed");
+      if (urls.length > 0) {
+        onChange([...images, ...urls]);
+        toast.success(`Uploaded ${urls.length} image${urls.length === 1 ? "" : "s"}`);
+      }
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleRemove(index: number) {
+    const url = images[index];
+    onChange(images.filter((_, i) => i !== index));
+    // Best-effort delete from Hostinger (fire-and-forget, don't block UI)
+    const filename = filenameFromUrl(url);
+    if (filename) {
+      deleteProductImage(filename).then((r) => {
+        if (!r.success) {
+          console.warn("CDN delete failed:", r.error);
+        }
+      });
     }
   }
 
@@ -302,20 +336,36 @@ function ImageUploader({ images, onChange }: { images: string[]; onChange: (i: s
     <div>
       <label className="border-2 border-dashed border-border p-6 text-center cursor-pointer block hover:border-primary transition-colors rounded-md">
         <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
-        <span className="text-xs text-muted-foreground">
-          {uploading ? "Uploading…" : "Click to upload images (jpg, png, webp)"}
+        <span className="text-xs text-muted-foreground block">
+          {uploading
+            ? "Uploading…"
+            : `Click to upload images (jpg, png, webp · max 5 MB · up to ${MAX_IMAGES})`}
         </span>
-        <input type="file" multiple accept="image/*" className="hidden" onChange={(e) => handleFiles(e.target.files)} />
+        <input
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp"
+          className="hidden"
+          disabled={uploading}
+          onChange={(e) => {
+            handleFiles(e.target.files);
+            e.target.value = "";
+          }}
+        />
       </label>
       {images.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
           {images.map((url, i) => (
             <div key={url} className="relative group aspect-square bg-muted rounded overflow-hidden">
               <img src={url} alt="" className="h-full w-full object-cover" />
-              {i === 0 && <span className="absolute top-1 left-1 text-[9px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded-sm uppercase tracking-wider">Cover</span>}
+              {i === 0 && (
+                <span className="absolute top-1 left-1 text-[9px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded-sm uppercase tracking-wider">
+                  Cover
+                </span>
+              )}
               <button
                 type="button"
-                onClick={() => onChange(images.filter((_, idx) => idx !== i))}
+                onClick={() => handleRemove(i)}
                 className="absolute top-1 right-1 h-6 w-6 bg-black/60 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
               >
                 <X className="h-3 w-3" />
@@ -327,6 +377,7 @@ function ImageUploader({ images, onChange }: { images: string[]; onChange: (i: s
     </div>
   );
 }
+
 
 function OptionsEditor({ options, onChange }: { options: EditorOption[]; onChange: (o: EditorOption[]) => void }) {
   return (
