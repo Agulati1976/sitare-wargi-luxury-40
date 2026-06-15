@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { uploadProductImage, deleteProductImage, filenameFromUrl } from "@/utils/imageUpload";
 
 
@@ -290,12 +290,12 @@ function ImageUploader({
     if (!files || files.length === 0) return;
     const remaining = MAX_IMAGES - images.length;
     if (remaining <= 0) {
-      toast.error(`Maximum ${MAX_IMAGES} images per product`);
+      notify.error("Upload failed", `Maximum ${MAX_IMAGES} images per product`);
       return;
     }
     const toUpload = Array.from(files).slice(0, remaining);
     if (files.length > remaining) {
-      toast.warning(`Only uploading ${remaining} of ${files.length} files (limit ${MAX_IMAGES})`);
+      notify.info(`Only uploading ${remaining} of ${files.length} files (limit ${MAX_IMAGES})`);
     }
 
     setUploading(true);
@@ -306,12 +306,12 @@ function ImageUploader({
         if (result.success) {
           urls.push(result.url);
         } else {
-          toast.error(`${file.name}: ${result.error}`);
+          notify.error("Upload failed", `${file.name}: ${result.error}`);
         }
       }
       if (urls.length > 0) {
         onChange([...images, ...urls]);
-        toast.success(`Uploaded ${urls.length} image${urls.length === 1 ? "" : "s"}`);
+        notify.success(`Uploaded ${urls.length} image${urls.length === 1 ? "" : "s"}`);
       }
     } finally {
       setUploading(false);
