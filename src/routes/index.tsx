@@ -10,6 +10,7 @@ import heroMobile from "@/assets/hero-mobile.png.asset.json";
 import hero2Desktop from "@/assets/hero2-desktop.png.asset.json";
 import hero2Mobile from "@/assets/hero2-mobile.png.asset.json";
 import featuredImg from "@/assets/featured-collection.jpg";
+import dressCollection from "@/assets/dress-collection.png.asset.json";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
 import productPink from "@/assets/product-pink-leaf.jpg.asset.json";
