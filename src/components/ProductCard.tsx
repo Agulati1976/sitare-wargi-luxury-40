@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
     : null;
 
   return (
-    <div className="group relative flex flex-col">
+    <div className="group relative flex flex-col h-full">
       <Link to="/product/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative aspect-[2/3] overflow-hidden bg-muted">
           <img
@@ -50,11 +50,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </div>
       </Link>
 
-      <div className="pt-3 pb-2">
+      <div className="pt-3 pb-2 flex-1 flex flex-col">
         <Link to="/product/$slug" params={{ slug: product.slug }}>
           <h3 className="text-[11px] sm:text-sm text-foreground line-clamp-2 sm:line-clamp-1 tracking-wide leading-snug">{product.name}</h3>
         </Link>
-        <div className="mt-2 flex items-baseline gap-2">
+        <div className="mt-auto pt-2 flex items-baseline gap-2">
           <span className="text-xs sm:text-base font-semibold text-foreground">{formatINR(product.price)}</span>
           {product.compare_at_price && product.compare_at_price > product.price && (
             <span className="text-muted-foreground line-through text-[10px] sm:text-xs">
