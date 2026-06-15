@@ -30,7 +30,7 @@ const nav = [
 ];
 
 export function Header() {
-  const { count } = useCart();
+  const { count, openCart } = useCart();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
