@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Search, ShoppingBag, User, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logoAsset from "@/assets/logo.png.asset.json";
 import suitsCollection from "@/assets/suits-collection.png.asset.json";
 import coordsetsCollection from "@/assets/coordsets-collection.png.asset.json";
