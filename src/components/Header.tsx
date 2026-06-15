@@ -57,7 +57,7 @@ export function Header() {
           </div>
 
           <Link to="/" className="flex-shrink-0">
-            <img src={logoAsset.url} alt="Sitare Wargi" className="h-10 sm:h-12 w-auto" />
+            <img src={logoAsset.url} alt="Sitare Wargi" className="h-8 sm:h-10 w-auto" />
           </Link>
 
           <div className="flex items-center gap-4 sm:gap-5 flex-1 justify-end">
