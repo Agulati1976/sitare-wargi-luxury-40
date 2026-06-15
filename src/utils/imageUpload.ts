@@ -124,3 +124,33 @@ export async function deleteProductImage(filename: string): Promise<DeleteResult
     return { success: false, error: err?.message ?? "Network error" };
   }
 }
+
+export type MediaImage = { filename: string; url: string; size: number; mtime: number };
+export type ListResult =
+  | { success: true; images: MediaImage[] }
+  | { success: false; error: string };
+
+export async function listProductImages(): Promise<ListResult> {
+  if (!CDN_URL || !UPLOAD_TOKEN) {
+    return { success: false, error: "CDN not configured" };
+  }
+  try {
+    const res = await fetch(`${CDN_URL}/api/list-images.php`, {
+      method: "GET",
+      headers: { "X-Upload-Token": UPLOAD_TOKEN },
+    });
+    const text = await res.text();
+    let json: any;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      return { success: false, error: `Invalid server response (HTTP ${res.status})` };
+    }
+    if (!res.ok || !json.success) {
+      return { success: false, error: json.error ?? `HTTP ${res.status}` };
+    }
+    return { success: true, images: json.images ?? [] };
+  } catch (err: any) {
+    return { success: false, error: err?.message ?? "Network error" };
+  }
+}

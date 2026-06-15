@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
-import { Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
+import { Plus, Trash2, Upload, X, GripVertical, Image as ImageIcon, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { notify } from "@/lib/notify";
-import { uploadProductImage, deleteProductImage, filenameFromUrl } from "@/utils/imageUpload";
+import { uploadProductImage, deleteProductImage, filenameFromUrl, listProductImages, type MediaImage } from "@/utils/imageUpload";
 import { RichTextEditor } from "./RichTextEditor";
 
 
@@ -289,6 +289,9 @@ function ImageUploader({
   onChange: (i: string[]) => void;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [overIdx, setOverIdx] = useState<number | null>(null);
   const MAX_IMAGES = 8;
 
   async function handleFiles(files: FileList | null) {
@@ -326,59 +329,224 @@ function ImageUploader({
   async function handleRemove(index: number) {
     const url = images[index];
     onChange(images.filter((_, i) => i !== index));
-    // Best-effort delete from Hostinger (fire-and-forget, don't block UI)
     const filename = filenameFromUrl(url);
     if (filename) {
       deleteProductImage(filename).then((r) => {
-        if (!r.success) {
-          console.warn("CDN delete failed:", r.error);
-        }
+        if (!r.success) console.warn("CDN delete failed:", r.error);
       });
     }
   }
 
+  function handleDrop(targetIdx: number) {
+    if (dragIdx === null || dragIdx === targetIdx) {
+      setDragIdx(null);
+      setOverIdx(null);
+      return;
+    }
+    const next = [...images];
+    const [moved] = next.splice(dragIdx, 1);
+    next.splice(targetIdx, 0, moved);
+    onChange(next);
+    setDragIdx(null);
+    setOverIdx(null);
+  }
+
   return (
     <div>
-      <label className="border-2 border-dashed border-border p-6 text-center cursor-pointer block hover:border-primary transition-colors rounded-md">
-        <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
-        <span className="text-xs text-muted-foreground block">
-          {uploading
-            ? "Uploading…"
-            : `Click to upload images (jpg, png, webp · max 5 MB · up to ${MAX_IMAGES})`}
-        </span>
-        <input
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp"
-          className="hidden"
-          disabled={uploading}
-          onChange={(e) => {
-            handleFiles(e.target.files);
-            e.target.value = "";
+      <div className="grid grid-cols-2 gap-2">
+        <label className="border-2 border-dashed border-border p-6 text-center cursor-pointer block hover:border-primary transition-colors rounded-md">
+          <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
+          <span className="text-xs text-muted-foreground block">
+            {uploading
+              ? "Uploading…"
+              : `Upload (max 5 MB · up to ${MAX_IMAGES})`}
+          </span>
+          <input
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/webp"
+            className="hidden"
+            disabled={uploading}
+            onChange={(e) => {
+              handleFiles(e.target.files);
+              e.target.value = "";
+            }}
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => setLibraryOpen(true)}
+          className="border-2 border-dashed border-border p-6 text-center hover:border-primary transition-colors rounded-md"
+        >
+          <ImageIcon className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
+          <span className="text-xs text-muted-foreground block">Browse media library</span>
+        </button>
+      </div>
+      {images.length > 0 && (
+        <>
+          <p className="text-[11px] text-muted-foreground mt-3 mb-1.5">Drag to reorder · first image is the cover</p>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+            {images.map((url, i) => (
+              <div
+                key={url}
+                draggable
+                onDragStart={() => setDragIdx(i)}
+                onDragOver={(e) => { e.preventDefault(); setOverIdx(i); }}
+                onDragLeave={() => setOverIdx((cur) => (cur === i ? null : cur))}
+                onDrop={(e) => { e.preventDefault(); handleDrop(i); }}
+                onDragEnd={() => { setDragIdx(null); setOverIdx(null); }}
+                className={`relative group aspect-square bg-muted rounded overflow-hidden cursor-move transition-all ${
+                  dragIdx === i ? "opacity-40" : ""
+                } ${overIdx === i && dragIdx !== i ? "ring-2 ring-primary" : ""}`}
+              >
+                <img src={url} alt="" className="h-full w-full object-cover pointer-events-none" />
+                <div className="absolute top-1 left-1 flex items-center gap-1">
+                  {i === 0 && (
+                    <span className="text-[9px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded-sm uppercase tracking-wider">
+                      Cover
+                    </span>
+                  )}
+                  <span className="text-[9px] bg-black/60 text-white px-1.5 py-0.5 rounded-sm">{i + 1}</span>
+                </div>
+                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center opacity-0 group-hover:opacity-100 pointer-events-none">
+                  <GripVertical className="h-5 w-5 text-white drop-shadow" />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleRemove(i)}
+                  className="absolute top-1 right-1 h-6 w-6 bg-black/60 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {libraryOpen && (
+        <MediaLibraryModal
+          selected={images}
+          remaining={MAX_IMAGES - images.length}
+          onClose={() => setLibraryOpen(false)}
+          onPick={(urls) => {
+            onChange([...images, ...urls.filter((u) => !images.includes(u))]);
+            setLibraryOpen(false);
           }}
         />
-      </label>
-      {images.length > 0 && (
-        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
-          {images.map((url, i) => (
-            <div key={url} className="relative group aspect-square bg-muted rounded overflow-hidden">
-              <img src={url} alt="" className="h-full w-full object-cover" />
-              {i === 0 && (
-                <span className="absolute top-1 left-1 text-[9px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded-sm uppercase tracking-wider">
-                  Cover
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={() => handleRemove(i)}
-                className="absolute top-1 right-1 h-6 w-6 bg-black/60 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </div>
-          ))}
-        </div>
       )}
+    </div>
+  );
+}
+
+function MediaLibraryModal({
+  selected,
+  remaining,
+  onClose,
+  onPick,
+}: {
+  selected: string[];
+  remaining: number;
+  onClose: () => void;
+  onPick: (urls: string[]) => void;
+}) {
+  const [items, setItems] = useState<MediaImage[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    listProductImages().then((r) => {
+      if (r.success) setItems(r.images);
+      else setError(r.error);
+    });
+  }, []);
+
+  const filtered = (items ?? []).filter((m) =>
+    !query || m.filename.toLowerCase().includes(query.toLowerCase())
+  );
+
+  function toggle(url: string) {
+    if (selected.includes(url)) return;
+    setPicked((cur) => {
+      if (cur.includes(url)) return cur.filter((u) => u !== url);
+      if (cur.length >= remaining) {
+        notify.info(`You can only add ${remaining} more image${remaining === 1 ? "" : "s"}`);
+        return cur;
+      }
+      return [...cur, url];
+    });
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={onClose}>
+      <div
+        className="bg-background rounded-lg shadow-xl w-full max-w-4xl max-h-[85vh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <div>
+            <h3 className="font-medium">Media library</h3>
+            <p className="text-xs text-muted-foreground">{picked.length} selected · {remaining} slots remaining</p>
+          </div>
+          <button onClick={onClose} className="p-1 hover:bg-muted rounded">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="p-4 border-b border-border">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by filename…"
+            className="input"
+          />
+        </div>
+        <div className="flex-1 overflow-y-auto p-4">
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          {!items && !error && <p className="text-sm text-muted-foreground">Loading library…</p>}
+          {items && filtered.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-12">No images found.</p>
+          )}
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+            {filtered.map((m) => {
+              const isSelected = selected.includes(m.url);
+              const isPicked = picked.includes(m.url);
+              return (
+                <button
+                  key={m.filename}
+                  type="button"
+                  onClick={() => toggle(m.url)}
+                  disabled={isSelected}
+                  className={`relative aspect-square bg-muted rounded overflow-hidden border-2 transition-all ${
+                    isSelected ? "border-muted-foreground/30 opacity-50 cursor-not-allowed" :
+                    isPicked ? "border-primary" : "border-transparent hover:border-primary/50"
+                  }`}
+                  title={m.filename}
+                >
+                  <img src={m.url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  {(isSelected || isPicked) && (
+                    <div className="absolute top-1 right-1 h-6 w-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center">
+                      <Check className="h-3.5 w-3.5" />
+                    </div>
+                  )}
+                  {isSelected && (
+                    <span className="absolute bottom-1 left-1 text-[9px] bg-black/70 text-white px-1.5 py-0.5 rounded">Added</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="flex items-center justify-end gap-2 p-4 border-t border-border">
+          <button onClick={onClose} className="px-4 py-2 text-sm hover:bg-muted rounded">Cancel</button>
+          <button
+            onClick={() => onPick(picked)}
+            disabled={picked.length === 0}
+            className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded disabled:opacity-50"
+          >
+            Add {picked.length > 0 ? `${picked.length} image${picked.length === 1 ? "" : "s"}` : ""}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
