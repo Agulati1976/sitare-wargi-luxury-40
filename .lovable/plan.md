@@ -1,107 +1,126 @@
 ## Goal
-Build a Shopify-grade admin panel with proper variants, orders, customers, categories, and a dashboard. Restructure the existing single-file `/admin` into a multi-section admin with sidebar nav.
 
-## 1. Database schema (one migration)
+Keep `sitarewargi.com` on Lovable (SSR + SEO intact), and move product image hosting to your Hostinger Cloud server — same PHP pattern you used in School Pulse Cards, just adapted for products.
 
-New tables (RLS: admins manage all; customers see own data):
+When you upload an image in `/admin/products/new` (or edit a product), it goes directly to Hostinger's `/assets/products/` folder via PHP, and the returned URL is stored in Supabase `products.images[]`.
 
-**Product variants**
-- `product_options` — product_id, name (Size/Color), position
-- `product_option_values` — option_id, value (S, Red), position
-- `product_variants` — product_id, sku (unique), price, compare_at_price, stock, image_url, position, is_active
-- `product_variant_options` — variant_id, option_value_id (links variant → its option values)
+## Current state I found
 
-**Customers**
-- `customers` — user_id (auth.users), email, full_name, phone, default_address_id
-- `addresses` — customer_id, line1, line2, city, state, pincode, country, is_default
+- Admin product editor exists at `src/components/admin/ProductEditor.tsx` with an `ImageUploader` component.
+- **It currently tries to use a Supabase Storage bucket `product-images` that doesn't exist** → uploads are silently broken. We'll replace that code path entirely.
+- No `.htaccess` / no SPA fallback needed — your site stays on Lovable.
+- Auth + admin role gating already in place (`has_role`, `user_roles`, `_authenticated`-style admin routes).
 
-**Orders**
-- `orders` — order_number (auto), customer_id, email, status (pending/paid/shipped/delivered/cancelled/refunded), fulfillment_status, subtotal, shipping, tax, total, currency, shipping_address (jsonb), billing_address (jsonb), notes, paid_at, shipped_at
-- `order_items` — order_id, product_id, variant_id, name, sku, price, quantity, image_url
-
-Helpers: trigger to auto-generate order_number, `updated_at` triggers.
-
-Storage bucket `product-images` (create if missing) with admin write / public read.
-
-## 2. Server functions (`src/lib/admin/*.functions.ts`)
-All gated with `requireSupabaseAuth` + admin role check.
-
-- `products.functions.ts` — listProducts, getProduct (with variants/options), upsertProduct, deleteProduct, duplicateProduct
-- `variants.functions.ts` — saveVariants (bulk upsert from option matrix), updateStock
-- `categories.functions.ts` — list/upsert/delete/reorder
-- `orders.functions.ts` — listOrders (filters: status, search, date), getOrder, updateOrderStatus, addOrderNote
-- `customers.functions.ts` — listCustomers, getCustomer (with orders)
-- `dashboard.functions.ts` — revenue (today/7d/30d), order counts by status, top products, low-stock alerts
-
-## 3. Admin UI structure
+## Architecture
 
 ```text
-src/routes/admin.tsx                    → layout: sidebar + <Outlet/>, auth+role gate
-src/routes/admin/index.tsx              → Dashboard
-src/routes/admin/products.tsx           → Product list (search, filters, bulk actions)
-src/routes/admin/products.new.tsx       → Create product
-src/routes/admin/products.$id.tsx       → Edit product (full Shopify-style editor)
-src/routes/admin/orders.tsx             → Orders list
-src/routes/admin/orders.$id.tsx         → Order detail (fulfill, refund, notes)
-src/routes/admin/customers.tsx          → Customers list
-src/routes/admin/customers.$id.tsx      → Customer detail + order history
-src/routes/admin/categories.tsx         → Categories CRUD
+Browser (admin panel on sitarewargi.com — Lovable)
+        │  multipart/form-data: image + filename
+        ▼
+https://cdn.sitarewargi.com/api/upload-image.php   ← Hostinger
+        │
+        ▼
+/public_html/assets/products/<slug>-<timestamp>.<ext>
+        │
+        └─► returns { success: true, url: "https://cdn.sitarewargi.com/assets/products/...jpg" }
+
+URL saved in Supabase: products.images = ["https://cdn.sitarewargi.com/..."]
 ```
 
-Sidebar: Dashboard, Products, Orders, Customers, Categories, View store, Sign out. Collapsible on desktop, drawer on mobile.
+Browser `<img src="https://cdn.sitarewargi.com/...">` loads directly from Hostinger CDN — no proxying through Lovable.
 
-## 4. Product editor (the key piece — Shopify-style)
+## What you do on Hostinger (one-time, manual)
 
-Single page with sections:
-- **Title & description** (rich-ish textarea with fabric / care fields)
-- **Media** — drag-drop multi-upload, reorder, set as variant image
-- **Pricing** — price, compare-at, cost (optional), tax toggle
-- **Inventory** — track stock, SKU, stock count (when no variants)
-- **Variants** — option editor:
-  - Add option (Size / Color / Material)
-  - Add values per option (chips)
-  - Auto-generate variant matrix → table with editable price, stock, SKU, image per row
-  - Toggle variant active/inactive
-- **Organization** — category, tags, vendor
-- **Status** — Active / Draft + flags (Featured, New arrival, Bestseller)
-- **SEO** — slug (auto from name, editable), meta title, meta description
+1. **Add subdomain** in hPanel: `cdn.sitarewargi.com` → document root `/public_html/cdn` (or whatever you prefer).
+2. **DNS**: a CNAME `cdn` → your Hostinger server, or A record to Hostinger IP. Wait for SSL to auto-provision.
+3. **Upload these files I'll generate** into that subdomain's root:
+   - `api/upload-image.php`
+   - `api/delete-image.php`
+   - `.htaccess` (CORS + cache headers + protections)
+   - empty folder `assets/products/` (chmod 755)
+4. Set a shared secret env var on Hostinger by editing the PHP files (one line) — basic auth so randoms can't dump images into your bucket.
 
-Save button uses one transactional server fn that upserts product + options + variants atomically.
+## What I'll change in the code
 
-## 5. Orders module
+### 1. Generate Hostinger files in `hostinger/` (new folder, ready to upload)
 
-- List: order #, date, customer, total, payment status badge, fulfillment badge, search by # / email, status filter, date range
-- Detail: line items with variant info, customer card, shipping/billing addresses, timeline (created → paid → shipped → delivered), action buttons (Mark paid, Mark shipped + tracking, Mark delivered, Cancel, Refund), private notes
+```text
+hostinger/
+├── .htaccess              # CORS for sitarewargi.com, image cache 1y, deny PHP exec in /assets
+├── api/
+│   ├── upload-image.php   # validates type/size, checks X-Upload-Token header, saves to /assets/products/
+│   └── delete-image.php   # token-protected, deletes by filename
+└── README.md              # step-by-step Hostinger setup
+```
 
-## 6. Customers module
+Key differences from your School Pulse Cards version:
+- Folder is `assets/products/` (not `assets/`)
+- Filename is `<slug>-<timestamp>-<rand>.<ext>` (products can have many images per product, unlike one-per-student)
+- CORS locked to `https://sitarewargi.com` + `https://www.sitarewargi.com` + Lovable preview origin (not `*`)
+- `X-Upload-Token` header check (shared secret) so the endpoint isn't open to abuse
+- Returns `{ url, filename }` — same shape as before
 
-- List: name, email, # orders, total spent, last order date
-- Detail: contact info, addresses, full order history, lifetime value
+### 2. Add the secret in Lovable
 
-## 7. Dashboard
+`VITE_HOSTINGER_CDN_URL` = `https://cdn.sitarewargi.com` (public)
+`VITE_HOSTINGER_UPLOAD_TOKEN` = the shared secret (technically public since it's in the bundle — see "Security note" below)
 
-KPI cards (revenue today/7d/30d, orders today, AOV, conversion placeholder), recent orders table, top 5 products, low-stock alerts (variants with stock < 5), quick actions.
+### 3. New util: `src/utils/imageUpload.ts`
 
-## 8. Cart/checkout adjustment (minimal)
+Mirror of your School Pulse version, adapted for products:
 
-Update cart to support `variant_id`. Add a simple `/checkout` page that creates an order via a server fn (guest checkout: email + shipping address, COD or "manual" payment for now — full Stripe wiring is out of scope here, can be added later).
+```ts
+export async function uploadProductImage(file: File, productSlug: string):
+  Promise<{ success: boolean; url?: string; filename?: string; error?: string }>
+export async function deleteProductImage(filename: string):
+  Promise<{ success: boolean; error?: string }>
+```
 
-## Approach
+### 4. Replace `ImageUploader` in `src/components/admin/ProductEditor.tsx`
 
-Because this is large, I'll ship in this order, verifying each before moving on:
-1. Migration (schema + storage bucket + RLS)
-2. Admin layout + auth gate + sidebar
-3. Categories page (smallest, validates the pattern)
-4. Products list + editor with variants
-5. Orders list + detail
-6. Customers list + detail
-7. Dashboard
-8. Cart variant support + minimal checkout that writes orders
+- Remove the broken `supabase.storage.from("product-images")` calls
+- Use `uploadProductImage(file, slug)` instead
+- On image remove: also call `deleteProductImage(filename)` (extract filename from URL)
+- Show upload progress + per-file error toasts (handle "wrong type", "too large", "auth failed")
+- Validate: max 5MB, types `jpeg/png/webp`, max 8 images per product
 
-I'll start with the migration. Once you approve it, I'll build the UI on top.
+### 5. No changes to the public site
 
-## Notes / out of scope (call out for later)
-- Payment gateway integration (Razorpay/Stripe) — admin will support manually marking paid for now
-- Email notifications (order confirmation etc.) — can add later via a server fn + Resend
-- Discounts / coupons, gift cards, multi-currency, multi-location inventory — Shopify has these; not in this pass
-- Bulk CSV import/export — can add after
+`ProductCard` already does `<img src={product.images[0]} />` — absolute URLs from Hostinger Just Work. Same for product detail and cart pages.
+
+### 6. Don't touch
+
+- `_authenticated` / admin gating — already correct
+- Supabase schema — `products.images text[]` already exists
+- `.htaccess` in the Lovable project — not needed, site stays on Lovable
+
+## Security note (important, please read)
+
+`VITE_*` env vars ship in the browser bundle, so the upload token is visible to anyone who inspects your site. That's the same trade-off your School Pulse Cards project has. It prevents random bots from spamming the endpoint, but a determined user could extract it.
+
+For an admin-only upload endpoint, a stronger pattern is:
+- Upload through a **TanStack server function** (`createServerFn` with `requireSupabaseAuth` + `has_role('admin')` check)
+- The server fn forwards the file to Hostinger using a server-only secret (`HOSTINGER_UPLOAD_TOKEN` — never reaches browser)
+- Only authenticated admins can hit the endpoint
+
+I'll build the simple `VITE_` version by default since that's what you used in School Pulse. **If you want the secure server-fn version instead, say so** and I'll wire that path (it's ~30 extra lines, same end-user experience).
+
+## Files I'll create / edit
+
+**Create:**
+- `hostinger/README.md` — setup steps for Hostinger
+- `hostinger/.htaccess`
+- `hostinger/api/upload-image.php`
+- `hostinger/api/delete-image.php`
+- `src/utils/imageUpload.ts`
+
+**Edit:**
+- `src/components/admin/ProductEditor.tsx` (swap `ImageUploader` internals)
+
+**Migration:** none. Schema already supports `text[]` for images.
+
+## Open questions before I build
+
+1. **Subdomain confirmed as `cdn.sitarewargi.com`?** Or do you want `images.` / `media.` / something else?
+2. **Token approach** — go with the simple `VITE_` token (matches School Pulse Cards), or the more secure server-function path?
+3. **Delete behavior** — when admin removes an image from a product, also delete the file from Hostinger? (Recommended yes; otherwise the bucket grows forever.)
