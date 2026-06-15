@@ -9,7 +9,7 @@ import heroDesktop from "@/assets/hero-desktop.png.asset.json";
 import heroMobile from "@/assets/hero-mobile.png.asset.json";
 import hero2Desktop from "@/assets/hero2-desktop.png.asset.json";
 import hero2Mobile from "@/assets/hero2-mobile.png.asset.json";
-import featuredImg from "@/assets/featured-collection.jpg";
+import partyQueenBanner from "@/assets/party-queen-banner.png.asset.json";
 import dressCollection from "@/assets/dress-collection.png.asset.json";
 import shirtCollection from "@/assets/shirt-collection.png.asset.json";
 import suitsCollection from "@/assets/suits-collection.png.asset.json";
