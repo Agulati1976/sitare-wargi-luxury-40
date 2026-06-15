@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Heart, ShoppingBag, Truck, RefreshCw, ShieldCheck, Minus, Plus } from "lucide-react";
+import { Heart, ShoppingBag, Truck, RefreshCw, ShieldCheck, Minus, Plus, BadgeCheck, Award, PackageCheck } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
+import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, formatINR } from "@/lib/cart";
 import { notify } from "@/lib/notify";
@@ -20,12 +21,15 @@ export const Route = createFileRoute("/product/$slug")({
   component: ProductPage,
 });
 
+type Tab = "about" | "shipping" | "fabric";
+
 function ProductPage() {
   const { slug } = Route.useParams();
   const { addItem } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState<string>("");
   const [imgIdx, setImgIdx] = useState(0);
+  const [tab, setTab] = useState<Tab>("about");
 
   const { data: product, isLoading } = useQuery({
     queryKey: ["product", slug],
@@ -33,6 +37,23 @@ function ProductPage() {
       const { data, error } = await supabase.from("products").select("*").eq("slug", slug).maybeSingle();
       if (error) throw error;
       return data;
+    },
+  });
+
+  const { data: related } = useQuery({
+    queryKey: ["related-products", product?.category_id, product?.id],
+    enabled: !!product?.id,
+    queryFn: async () => {
+      const q = supabase
+        .from("products")
+        .select("id, name, slug, price, compare_at_price, images")
+        .eq("is_active", true)
+        .neq("id", product!.id)
+        .limit(10);
+      if (product?.category_id) q.eq("category_id", product.category_id);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as ProductCardData[];
     },
   });
 
@@ -52,7 +73,7 @@ function ProductPage() {
   } as any;
 
   const images = (display.images?.length ? display.images : [productStrawberry.url]) as string[];
-  const sizes = (display.sizes?.length ? display.sizes : ["S", "M", "L", "XL"]) as string[];
+  const sizes = (display.sizes?.length ? display.sizes : []) as string[];
 
   const handleAdd = () => {
     if (sizes.length > 0 && !size) {
@@ -73,9 +94,13 @@ function ProductPage() {
 
   if (isLoading) return <SiteLayout><div className="py-32 text-center text-muted-foreground">Loading…</div></SiteLayout>;
 
+  const discount = display.compare_at_price
+    ? Math.round(((Number(display.compare_at_price) - Number(display.price)) / Number(display.compare_at_price)) * 100)
+    : 0;
+
   return (
     <SiteLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 overflow-hidden">
         <div className="text-xs text-muted-foreground mb-6">
           <Link to="/" className="hover:text-primary">Home</Link>
           <span className="mx-2">/</span>
@@ -84,41 +109,49 @@ function ProductPage() {
           <span className="text-foreground">{display.name}</span>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 min-w-0">
           {/* Gallery */}
-          <div>
-            <div className="aspect-[3/4] bg-muted overflow-hidden mb-3">
-              <img src={images[imgIdx]} alt={display.name} className="h-full w-full object-cover" />
-            </div>
+          <div className="flex flex-col-reverse lg:flex-row gap-3 min-w-0">
             {images.length > 1 && (
-              <div className="flex gap-2">
+              <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[600px] lg:w-20 shrink-0">
                 {images.map((src, i) => (
-                  <button key={i} onClick={() => setImgIdx(i)} className={`h-20 w-20 overflow-hidden ${imgIdx === i ? "ring-2 ring-primary" : "ring-1 ring-border"}`}>
+                  <button
+                    key={i}
+                    onClick={() => setImgIdx(i)}
+                    className={`h-20 w-20 shrink-0 overflow-hidden bg-muted ${imgIdx === i ? "ring-2 ring-primary" : "ring-1 ring-border"}`}
+                  >
                     <img src={src} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
             )}
+            <div className="flex-1 aspect-[3/4] bg-muted overflow-hidden min-w-0">
+              <img src={images[imgIdx]} alt={display.name} className="h-full w-full object-cover" />
+            </div>
           </div>
 
           {/* Info */}
-          <div>
-            <h1 className="font-heading text-3xl sm:text-4xl leading-tight">{display.name}</h1>
-            <div className="mt-4 flex items-baseline gap-3">
+          <div className="min-w-0">
+            <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl leading-tight break-words">{display.name}</h1>
+            <div className="mt-4 flex items-baseline flex-wrap gap-3">
               <span className="text-2xl font-semibold">{formatINR(Number(display.price))}</span>
               {display.compare_at_price && (
                 <>
                   <span className="text-base text-muted-foreground line-through">{formatINR(Number(display.compare_at_price))}</span>
-                  <span className="text-sm text-primary font-medium">
-                    {Math.round(((Number(display.compare_at_price) - Number(display.price)) / Number(display.compare_at_price)) * 100)}% OFF
-                  </span>
+                  <span className="text-sm text-primary font-medium">{discount}% OFF</span>
                 </>
               )}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Inclusive of all taxes</p>
+            <p className="text-xs text-muted-foreground mt-1">Inclusive of all taxes. Free Shipping above ₹1499.</p>
+
+            <div className="mt-5 border-y border-border py-4 space-y-2 text-sm">
+              <div className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-primary shrink-0" /> Authentic & Quality Assured</div>
+              <div className="flex items-center gap-2"><Award className="h-4 w-4 text-primary shrink-0" /> 100% money back guarantee</div>
+              <div className="flex items-center gap-2"><PackageCheck className="h-4 w-4 text-primary shrink-0" /> Free Shipping & Easy Returns</div>
+            </div>
 
             {sizes.length > 0 && (
-              <div className="mt-8">
+              <div className="mt-6">
                 <p className="text-xs tracking-[0.2em] uppercase font-medium mb-3">Size</p>
                 <div className="flex gap-2 flex-wrap">
                   {sizes.map((s) => (
@@ -134,7 +167,7 @@ function ProductPage() {
               </div>
             )}
 
-            <div className="mt-8">
+            <div className="mt-6">
               <p className="text-xs tracking-[0.2em] uppercase font-medium mb-3">Quantity</p>
               <div className="inline-flex items-center border border-border">
                 <button onClick={() => setQty(Math.max(1, qty - 1))} className="h-11 w-11 hover:bg-muted"><Minus className="h-3 w-3 mx-auto" /></button>
@@ -143,49 +176,98 @@ function ProductPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <button onClick={handleAdd} className="flex-1 bg-foreground text-background py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary transition-colors flex items-center justify-center gap-2">
-                <ShoppingBag className="h-4 w-4" /> Add to Bag
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <button onClick={handleAdd} className="flex-1 border-2 border-foreground text-foreground py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-foreground hover:text-background transition-colors flex items-center justify-center gap-2">
+                <ShoppingBag className="h-4 w-4" /> Add to Cart
               </button>
-              <button onClick={() => { handleAdd(); }} className="flex-1 bg-primary text-primary-foreground py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-secondary-foreground transition-colors">
-                Buy Now
+              <button onClick={handleAdd} className="flex-1 bg-foreground text-background py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-primary transition-colors">
+                Buy It Now
               </button>
-              <button aria-label="Wishlist" className="h-14 w-14 border border-border flex items-center justify-center hover:border-primary hover:text-primary">
+              <button aria-label="Wishlist" className="h-14 w-14 border border-border flex items-center justify-center hover:border-primary hover:text-primary shrink-0">
                 <Heart className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-3 py-6 border-y border-border text-xs text-center">
-              <div><Truck className="h-5 w-5 mx-auto text-primary mb-2" />Free Shipping<br /><span className="text-muted-foreground">Above ₹1499</span></div>
-              <div><RefreshCw className="h-5 w-5 mx-auto text-primary mb-2" />Easy Returns<br /><span className="text-muted-foreground">7-day window</span></div>
-              <div><ShieldCheck className="h-5 w-5 mx-auto text-primary mb-2" />Secure<br /><span className="text-muted-foreground">100% safe</span></div>
+            <div className="mt-5 bg-blush/60 border border-primary/20 rounded-md p-4 flex items-center gap-3">
+              <div className="h-9 w-9 rounded-full bg-foreground text-background flex items-center justify-center text-sm shrink-0">%</div>
+              <p className="text-sm"><span className="text-muted-foreground">Also Get</span> <span className="font-semibold">EXTRA INSTANT ₹200 OFF</span> on Prepaid orders.</p>
             </div>
 
-            <div className="mt-8 space-y-6 text-sm">
-              {display.description && (
-                <div>
-                  <h3 className="font-heading text-lg mb-2">Description</h3>
-                  <div
-                    className="text-muted-foreground leading-relaxed prose-like"
-                    dangerouslySetInnerHTML={{ __html: display.description }}
-                  />
-                </div>
-              )}
-              {display.fabric && (
-                <div>
-                  <h3 className="font-heading text-lg mb-2">Fabric</h3>
-                  <p className="text-muted-foreground">{display.fabric}</p>
-                </div>
-              )}
-              {display.care_instructions && (
-                <div>
-                  <h3 className="font-heading text-lg mb-2">Care Instructions</h3>
-                  <p className="text-muted-foreground">{display.care_instructions}</p>
-                </div>
-              )}
+            {/* Tabs */}
+            <div className="mt-8 min-w-0">
+              <div className="flex gap-6 border-b border-border">
+                {([
+                  ["about", "About"],
+                  ["shipping", "Shipping"],
+                  ["fabric", "Fabric"],
+                ] as [Tab, string][]).map(([key, label]) => (
+                  <button
+                    key={key}
+                    onClick={() => setTab(key)}
+                    className={`py-3 text-xs tracking-[0.2em] uppercase font-medium border-b-2 -mb-px transition-colors ${tab === key ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="bg-muted/30 p-5 text-sm min-w-0 overflow-hidden">
+                {tab === "about" && (
+                  display.description ? (
+                    <div className="prose-like text-muted-foreground leading-relaxed max-w-full" dangerouslySetInnerHTML={{ __html: display.description }} />
+                  ) : (
+                    <p className="text-muted-foreground">No description available.</p>
+                  )
+                )}
+                {tab === "shipping" && (
+                  <ul className="space-y-2 text-muted-foreground leading-relaxed">
+                    <li>• Free shipping on orders above ₹1499 across India.</li>
+                    <li>• Standard delivery in 3–5 business days.</li>
+                    <li>• Cash on Delivery available.</li>
+                    <li>• Easy 7-day returns from delivery date.</li>
+                  </ul>
+                )}
+                {tab === "fabric" && (
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    {display.fabric && <p><span className="text-foreground font-medium">Fabric:</span> {display.fabric}</p>}
+                    {display.care_instructions && <p><span className="text-foreground font-medium">Care:</span> {display.care_instructions}</p>}
+                    {!display.fabric && !display.care_instructions && <p>Fabric and care details coming soon.</p>}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Safety / Trust band */}
+        <div className="mt-14 bg-blush/60 rounded-lg p-6 sm:p-8">
+          <p className="text-center text-xs tracking-[0.3em] uppercase text-foreground/80 mb-6">Your Safety Is Our Priority</p>
+          <div className="grid grid-cols-3 divide-x divide-primary/20 text-center text-xs sm:text-sm">
+            <div className="px-2">
+              <RefreshCw className="h-7 w-7 mx-auto mb-2 text-primary" />
+              Easy Returns
+            </div>
+            <div className="px-2">
+              <Truck className="h-7 w-7 mx-auto mb-2 text-primary" />
+              No Contact Delivery
+            </div>
+            <div className="px-2">
+              <ShieldCheck className="h-7 w-7 mx-auto mb-2 text-primary" />
+              Safe & Clean Packaging
+            </div>
+          </div>
+        </div>
+
+        {/* Related products */}
+        {related && related.length > 0 && (
+          <div className="mt-16">
+            <h2 className="font-heading text-3xl sm:text-4xl text-center text-primary mb-8">You May Also Love!</h2>
+            <div className="grid grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
+              {related.slice(0, 10).map((p) => (
+                <ProductCard key={p.id} product={{ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </SiteLayout>
   );
