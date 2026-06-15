@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
@@ -65,7 +64,7 @@ function CategoryPage() {
   const title = category?.name ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
 
   return (
-    <SiteLayout>
+    <>
       <div className="bg-blush py-14 text-center">
         <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Collection</p>
         <h1 className="font-heading text-5xl sm:text-6xl">{title}</h1>
@@ -76,6 +75,6 @@ function CategoryPage() {
           {items.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </div>
-    </SiteLayout>
+    </>
   );
 }
