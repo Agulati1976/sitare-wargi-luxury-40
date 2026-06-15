@@ -60,6 +60,57 @@ function useDbProducts() {
   });
 }
 
+const HERO_SLIDES = [
+  { desktop: heroDesktop.url, mobile: heroMobile.url, alt: "Floral Grace Co-ord Set — Sitare Wargi", to: "/shop" as const },
+  { desktop: hero2Desktop.url, mobile: hero2Mobile.url, alt: "Shirts That Speak Style — Sitare Wargi", to: "/shop" as const },
+];
+
+function HeroCarousel() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((p) => (p + 1) % HERO_SLIDES.length), 5000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <section className="relative overflow-hidden">
+      <div className="relative">
+        {HERO_SLIDES.map((s, idx) => (
+          <Link
+            key={idx}
+            to={s.to}
+            aria-label={s.alt}
+            aria-hidden={idx !== i}
+            className={`block transition-opacity duration-700 ${idx === i ? "opacity-100 relative" : "opacity-0 absolute inset-0 pointer-events-none"}`}
+          >
+            <picture>
+              <source media="(max-width: 767px)" srcSet={s.mobile} />
+              <img
+                src={s.desktop}
+                alt={s.alt}
+                width={1920}
+                height={1080}
+                className="w-full h-auto block"
+                fetchPriority={idx === 0 ? "high" : "low"}
+                loading={idx === 0 ? "eager" : "lazy"}
+              />
+            </picture>
+          </Link>
+        ))}
+      </div>
+      <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        {HERO_SLIDES.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setI(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+            className={`h-2 rounded-full transition-all ${idx === i ? "w-8 bg-primary" : "w-2 bg-white/70 hover:bg-white"}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   const { data: dbProducts } = useDbProducts();
   const products = (dbProducts && dbProducts.length > 0
