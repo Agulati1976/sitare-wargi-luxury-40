@@ -227,13 +227,17 @@ function Home() {
       </section>
 
       {/* BESTSELLERS */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Loved by Many</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Bestsellers</h2>
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Loved by Many</p>
+            <h2 className="font-heading text-4xl sm:text-5xl">Bestsellers</h2>
+          </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
-          {products.slice(0, 5).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
+        <div className="px-1 sm:px-2 lg:px-3">
+          <div className="grid grid-cols-4 lg:grid-cols-5 gap-1 sm:gap-2">
+            {products.slice(0, 5).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
+          </div>
         </div>
       </section>
 
