@@ -109,7 +109,7 @@ function ProductPage() {
           <span className="text-foreground">{display.name}</span>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 min-w-0 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 min-w-0 items-start">
           {/* Gallery */}
           <div className="flex-1 min-w-0">
             <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-3 min-w-0">
