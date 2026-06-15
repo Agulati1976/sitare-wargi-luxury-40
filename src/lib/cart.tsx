@@ -74,7 +74,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return <Ctx.Provider value={{ items, addItem, removeItem, updateQuantity, clear, total, count, isOpen, openCart, closeCart, setOpen }}>{children}</Ctx.Provider>;
 }
-}
 
 export function useCart() {
   const c = useContext(Ctx);
