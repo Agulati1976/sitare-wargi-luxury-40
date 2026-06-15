@@ -24,11 +24,11 @@ function OrderDetailPage() {
   const mut = useMutation({
     mutationFn: (patch: any) => update({ data: { id, ...patch } }),
     onSuccess: () => {
-      toast.success("Order updated");
+      notify.success("Order updated");
       qc.invalidateQueries({ queryKey: ["admin-order", id] });
       qc.invalidateQueries({ queryKey: ["admin-orders"] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   if (isLoading || !data) return <div className="p-8 text-muted-foreground">Loading…</div>;

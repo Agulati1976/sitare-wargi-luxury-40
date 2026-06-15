@@ -34,14 +34,14 @@ function AdminLayout() {
       setEmail(data.session.user.email ?? null);
       try {
         const r = await claim();
-        if (r.becameAdmin) toast.success("You're now the admin!");
+        if (r.becameAdmin) notify.success("You're now the admin!");
         const c = await check();
         setIsAdmin(c.isAdmin);
         if (c.isAdmin) {
           ensureBucket().catch(() => {});
         }
       } catch (e: any) {
-        toast.error(e.message);
+        notify.error("Something went wrong", e.message);
       } finally {
         setChecking(false);
       }

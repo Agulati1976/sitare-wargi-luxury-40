@@ -34,16 +34,16 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin + "/admin" },
         });
         if (error) throw error;
-        toast.success("Account created! Check your email to confirm (if enabled).");
+        notify.success("Account created! Check your email to confirm (if enabled).");
         navigate({ to: "/admin" });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        toast.success("Welcome back!");
+        notify.success("Welcome back!");
         navigate({ to: "/admin" });
       }
     } catch (err: any) {
-      toast.error(err.message ?? "Authentication failed");
+      notify.error("Something went wrong", err.message ?? "Authentication failed");
     } finally {
       setLoading(false);
     }

@@ -85,11 +85,11 @@ function EditProductPage() {
       return await save({ data: payload as any });
     },
     onSuccess: () => {
-      toast.success("Saved");
+      notify.success("Saved");
       qc.invalidateQueries({ queryKey: ["admin-products"] });
       qc.invalidateQueries({ queryKey: ["admin-product", id] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   if (isLoading) return <div className="p-8 text-muted-foreground">Loading…</div>;

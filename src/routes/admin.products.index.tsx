@@ -26,14 +26,14 @@ function ProductsListPage() {
 
   const deleteMut = useMutation({
     mutationFn: (id: string) => del({ data: { id } }),
-    onSuccess: () => { toast.success("Product deleted"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
-    onError: (e: any) => toast.error(e.message),
+    onSuccess: () => { notify.success("Product deleted"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   const dupMut = useMutation({
     mutationFn: (id: string) => dup({ data: { id } }),
-    onSuccess: () => { toast.success("Duplicated"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
-    onError: (e: any) => toast.error(e.message),
+    onSuccess: () => { notify.success("Duplicated"); qc.invalidateQueries({ queryKey: ["admin-products"] }); },
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   const filtered = useMemo(() => {

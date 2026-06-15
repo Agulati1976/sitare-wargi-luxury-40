@@ -37,22 +37,22 @@ function CategoriesPage() {
       display_order: form.display_order,
     } }),
     onSuccess: () => {
-      toast.success(form.id ? "Updated" : "Created");
+      notify.success(form.id ? "Updated" : "Created");
       qc.invalidateQueries({ queryKey: ["admin-categories"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
       setForm({ name: "", slug: "", description: "", image_url: "", display_order: 0 });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   const delMut = useMutation({
     mutationFn: (id: string) => del({ data: { id } }),
     onSuccess: () => {
-      toast.success("Deleted");
+      notify.success("Deleted");
       qc.invalidateQueries({ queryKey: ["admin-categories"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   async function handleImage(f: File | null) {
@@ -66,7 +66,7 @@ function CategoriesPage() {
       const { data } = supabase.storage.from("product-images").getPublicUrl(path);
       setForm({ ...form, image_url: data.publicUrl });
     } catch (e: any) {
-      toast.error(e.message);
+      notify.error("Something went wrong", e.message);
     } finally { setUploading(false); }
   }
 

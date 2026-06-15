@@ -31,11 +31,11 @@ function NewProductPage() {
       return await save({ data: payload as any });
     },
     onSuccess: (r) => {
-      toast.success("Product created");
+      notify.success("Product created");
       qc.invalidateQueries({ queryKey: ["admin-products"] });
       navigate({ to: "/admin/products/$id", params: { id: r.id } });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (e: any) => notify.error("Something went wrong", e.message),
   });
 
   return (
