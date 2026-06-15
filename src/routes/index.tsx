@@ -197,7 +197,7 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-4 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
@@ -214,7 +214,7 @@ function Home() {
           />
         </Link>
         <div className="mt-3 px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-4 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p) => <ProductCard key={`pq-${p.id}`} product={p} />)}
           </div>
         </div>
@@ -229,7 +229,7 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-4 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
           </div>
         </div>
