@@ -111,27 +111,29 @@ function ProductPage() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 min-w-0 items-start">
           {/* Gallery */}
-          <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-3 min-w-0 lg:sticky lg:top-24">
-            {images.length > 1 && (
-              <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[600px] lg:w-20 shrink-0">
-                {images.map((src, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setImgIdx(i)}
-                    className={`h-20 w-20 shrink-0 overflow-hidden bg-muted ${imgIdx === i ? "ring-2 ring-primary" : "ring-1 ring-border"}`}
-                  >
-                    <img src={src} alt="" className="h-full w-full object-cover" />
-                  </button>
-                ))}
+          <div className="min-w-0" style={{ marginTop: '-56px' }}>
+            <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-3 min-w-0 lg:sticky lg:top-24">
+              {images.length > 1 && (
+                <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[600px] lg:w-20 shrink-0">
+                  {images.map((src, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setImgIdx(i)}
+                      className={`h-20 w-20 shrink-0 overflow-hidden bg-muted ${imgIdx === i ? "ring-2 ring-primary" : "ring-1 ring-border"}`}
+                    >
+                      <img src={src} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="flex-1 aspect-[3/4] bg-muted overflow-hidden min-w-0">
+                <img src={images[imgIdx]} alt={display.name} className="h-full w-full object-cover" />
               </div>
-            )}
-            <div className="flex-1 aspect-[3/4] bg-muted overflow-hidden min-w-0">
-              <img src={images[imgIdx]} alt={display.name} className="h-full w-full object-cover" />
             </div>
           </div>
 
           {/* Info */}
-          <div className="min-w-0">
+          <div className="flex-1 min-w-0">
             <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl leading-tight break-words">{display.name}</h1>
             <div className="mt-4 flex items-baseline flex-wrap gap-3">
               <span className="text-2xl font-semibold">{formatINR(Number(display.price))}</span>
