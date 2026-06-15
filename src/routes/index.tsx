@@ -20,6 +20,7 @@ import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
 import productPink from "@/assets/product-pink-leaf.jpg.asset.json";
 import productBlue from "@/assets/product-blue-embroidered.jpg.asset.json";
+import productOlive from "@/assets/product-olive-kurti.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
