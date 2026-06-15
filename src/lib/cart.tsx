@@ -22,7 +22,13 @@ type CartCtx = {
   clear: () => void;
   total: number;
   count: number;
+  isOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
+  setOpen: (v: boolean) => void;
 };
+
+export const FREE_SHIPPING_THRESHOLD = 1499;
 
 const Ctx = createContext<CartCtx | null>(null);
 
