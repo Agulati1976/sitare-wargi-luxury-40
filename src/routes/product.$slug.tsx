@@ -5,7 +5,7 @@ import { Heart, ShoppingBag, Truck, RefreshCw, ShieldCheck, Minus, Plus } from "
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, formatINR } from "@/lib/cart";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 
 export const Route = createFileRoute("/product/$slug")({
