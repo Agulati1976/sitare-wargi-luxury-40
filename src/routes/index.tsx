@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { ArrowRight, Sparkles, Truck, ShieldCheck, RefreshCw } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
