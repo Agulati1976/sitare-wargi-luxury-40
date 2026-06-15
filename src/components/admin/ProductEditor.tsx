@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { uploadProductImage, deleteProductImage, filenameFromUrl } from "@/utils/imageUpload";
+
 
 export type EditorOption = { name: string; values: string[] };
 export type EditorVariant = {
