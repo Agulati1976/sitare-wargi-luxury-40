@@ -7,24 +7,26 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       className="toaster group"
       position="top-right"
-      richColors
       closeButton
       expand
       duration={3500}
       toastOptions={{
+        unstyled: true,
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-xl group-[.toaster]:rounded-md group-[.toaster]:font-sans",
-          title: "group-[.toast]:text-sm group-[.toast]:font-semibold group-[.toast]:tracking-tight",
-          description: "group-[.toast]:text-xs group-[.toast]:text-muted-foreground group-[.toast]:mt-0.5",
+            "group flex items-center gap-3 w-full p-4 pr-10 rounded-none border border-border border-l-4 border-l-foreground bg-background text-foreground shadow-[0_8px_30px_rgb(0,0,0,0.08)] font-sans relative",
+          title: "text-[13px] font-semibold tracking-[0.02em] leading-tight",
+          description: "text-[12px] text-muted-foreground mt-0.5 leading-snug",
+          icon: "flex items-center justify-center h-9 w-9 rounded-full bg-muted text-foreground shrink-0 [&>svg]:h-4 [&>svg]:w-4",
           actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground group-[.toast]:text-xs group-[.toast]:tracking-wider group-[.toast]:uppercase",
-          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
-          closeButton: "group-[.toast]:bg-background group-[.toast]:border-border",
-          success: "group-[.toaster]:!bg-background group-[.toaster]:!text-foreground group-[.toaster]:!border-l-4 group-[.toaster]:!border-l-emerald-500",
-          error: "group-[.toaster]:!bg-background group-[.toaster]:!text-foreground group-[.toaster]:!border-l-4 group-[.toaster]:!border-l-red-500",
-          warning: "group-[.toaster]:!bg-background group-[.toaster]:!text-foreground group-[.toaster]:!border-l-4 group-[.toaster]:!border-l-amber-500",
-          info: "group-[.toaster]:!bg-background group-[.toaster]:!text-foreground group-[.toaster]:!border-l-4 group-[.toaster]:!border-l-blue-500",
+            "ml-auto bg-foreground text-background text-[11px] font-semibold tracking-[0.12em] uppercase px-3 py-1.5 rounded-none",
+          cancelButton: "text-xs text-muted-foreground",
+          closeButton:
+            "!absolute !top-2 !right-2 !left-auto !translate-x-0 !translate-y-0 !bg-transparent !border-0 !text-muted-foreground hover:!text-foreground !h-6 !w-6",
+          success: "!border-l-emerald-600",
+          error: "!border-l-red-600",
+          warning: "!border-l-amber-500",
+          info: "!border-l-foreground",
         },
       }}
       {...props}
