@@ -2,7 +2,22 @@ import { Link } from "@tanstack/react-router";
 import { Heart, Search, ShoppingBag, User, Menu, X } from "lucide-react";
 import { useState } from "react";
 import logoAsset from "@/assets/logo.png.asset.json";
+import suitsCollection from "@/assets/suits-collection.png.asset.json";
+import coordsetsCollection from "@/assets/coordsets-collection.png.asset.json";
+import shirtCollection from "@/assets/shirt-collection.png.asset.json";
+import dressCollection from "@/assets/dress-collection.png.asset.json";
+import kurtisCollection from "@/assets/kurtis-collection.png.asset.json";
+import denimsCollection from "@/assets/denims-collection.jpg.asset.json";
 import { useCart } from "@/lib/cart";
+
+const mobileCollections = [
+  { slug: "suits", name: "Suits", image: suitsCollection.url },
+  { slug: "co-ord-sets", name: "Co-ords", image: coordsetsCollection.url },
+  { slug: "shirts", name: "Shirts", image: shirtCollection.url },
+  { slug: "dresses", name: "Dresses", image: dressCollection.url },
+  { slug: "kurtis", name: "Kurtis", image: kurtisCollection.url },
+  { slug: "denims", name: "Denims", image: denimsCollection.url },
+];
 
 const nav = [
   { label: "New Arrivals", to: "/shop", search: { sort: "new" } },
