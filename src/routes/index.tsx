@@ -25,7 +25,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Sitare Wargi — Premium Indian Ethnic Wear for Women" },
-      { name: "description", content: "Shop premium suits, co-ord sets, sarees, kurtis & dresses. Luxury Indian fashion crafted for the modern woman who shines like a star." },
+      {
+        name: "description",
+        content:
+          "Shop premium suits, co-ord sets, sarees, kurtis & dresses. Luxury Indian fashion crafted for the modern woman who shines like a star.",
+      },
       { property: "og:title", content: "Sitare Wargi — Premium Indian Ethnic Wear" },
       { property: "og:description", content: "Luxury Indian fashion crafted for the modern woman." },
     ],
@@ -35,11 +39,46 @@ export const Route = createFileRoute("/")({
 });
 
 const SAMPLE_PRODUCTS: ProductCardData[] = [
-  { id: "s1", name: "Strawberry Embroidered Shirt & Pant Set", slug: "strawberry-shirt-set", price: 2499, compare_at_price: 3499, images: [productStrawberry.url] },
-  { id: "s2", name: "Navy Floral Co-ord Set", slug: "navy-floral-coord", price: 2899, compare_at_price: 3999, images: [productNavy.url] },
-  { id: "s3", name: "Pink Leaf Print Lounge Set", slug: "pink-leaf-set", price: 2299, compare_at_price: 3199, images: [productPink.url] },
-  { id: "s4", name: "Powder Blue Embroidered Shirt", slug: "blue-embroidered-shirt", price: 1999, compare_at_price: 2799, images: [productBlue.url] },
-  { id: "s5", name: "Rose Gold Floral Kurta Set", slug: "rose-gold-kurta", price: 2199, compare_at_price: 2999, images: [productNavy.url] },
+  {
+    id: "s1",
+    name: "Strawberry Embroidered Shirt & Pant Set",
+    slug: "strawberry-shirt-set",
+    price: 2499,
+    compare_at_price: 3499,
+    images: [productStrawberry.url],
+  },
+  {
+    id: "s2",
+    name: "Navy Floral Co-ord Set",
+    slug: "navy-floral-coord",
+    price: 2899,
+    compare_at_price: 3999,
+    images: [productNavy.url],
+  },
+  {
+    id: "s3",
+    name: "Pink Leaf Print Lounge Set",
+    slug: "pink-leaf-set",
+    price: 2299,
+    compare_at_price: 3199,
+    images: [productPink.url],
+  },
+  {
+    id: "s4",
+    name: "Powder Blue Embroidered Shirt",
+    slug: "blue-embroidered-shirt",
+    price: 1999,
+    compare_at_price: 2799,
+    images: [productBlue.url],
+  },
+  {
+    id: "s5",
+    name: "Rose Gold Floral Kurta Set",
+    slug: "rose-gold-kurta",
+    price: 2199,
+    compare_at_price: 2999,
+    images: [productNavy.url],
+  },
 ];
 
 const CATEGORIES = [
@@ -68,8 +107,18 @@ function useDbProducts() {
 }
 
 const HERO_SLIDES = [
-  { desktop: heroDesktop.url, mobile: heroMobile.url, alt: "Floral Grace Co-ord Set — Sitare Wargi", to: "/shop" as const },
-  { desktop: hero2Desktop.url, mobile: hero2Mobile.url, alt: "Shirts That Speak Style — Sitare Wargi", to: "/shop" as const },
+  {
+    desktop: heroDesktop.url,
+    mobile: heroMobile.url,
+    alt: "Floral Grace Co-ord Set — Sitare Wargi",
+    to: "/shop" as const,
+  },
+  {
+    desktop: hero2Desktop.url,
+    mobile: hero2Mobile.url,
+    alt: "Shirts That Speak Style — Sitare Wargi",
+    to: "/shop" as const,
+  },
 ];
 
 function HeroCarousel() {
@@ -120,15 +169,16 @@ function HeroCarousel() {
 
 function Home() {
   const { data: dbProducts } = useDbProducts();
-  const products = (dbProducts && dbProducts.length > 0
-    ? dbProducts.map((p) => ({ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }))
-    : SAMPLE_PRODUCTS) as ProductCardData[];
+  const products = (
+    dbProducts && dbProducts.length > 0
+      ? dbProducts.map((p) => ({ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }))
+      : SAMPLE_PRODUCTS
+  ) as ProductCardData[];
 
   return (
     <SiteLayout>
       {/* HERO — carousel (responsive desktop/mobile) */}
       <HeroCarousel />
-
 
       {/* TRUST STRIP */}
       <section className="border-y border-border">
@@ -173,9 +223,7 @@ function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
                 <div className="inline-block bg-black/35 backdrop-blur-sm px-3 py-1.5">
-                  <p className="text-background text-xs sm:text-sm tracking-[0.3em] uppercase font-medium">
-                    {c.name}
-                  </p>
+                  <p className="text-background text-xs sm:text-sm tracking-[0.3em] uppercase font-medium">{c.name}</p>
                 </div>
               </div>
             </Link>
@@ -191,14 +239,19 @@ function Home() {
               <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Just In</p>
               <h2 className="font-heading text-3xl sm:text-4xl">New Arrivals</h2>
             </div>
-            <Link to="/shop" className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-medium luxury-link">
+            <Link
+              to="/shop"
+              className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-medium luxury-link"
+            >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
-            {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} />)}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            {products.slice(0, 5).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -215,7 +268,9 @@ function Home() {
         </Link>
         <div className="mt-3 px-1 sm:px-2 lg:px-3">
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
-            {products.slice(0, 5).map((p) => <ProductCard key={`pq-${p.id}`} product={p} />)}
+            {products.slice(0, 5).map((p) => (
+              <ProductCard key={`pq-${p.id}`} product={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -230,7 +285,9 @@ function Home() {
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
-            {products.slice(0, 5).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
+            {products.slice(0, 5).map((p) => (
+              <ProductCard key={`b-${p.id}`} product={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -244,9 +301,21 @@ function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             {[
-              { name: "Priya S.", text: "The fabric quality is unmatched. My co-ord set turned heads at the family function!", role: "Verified Buyer" },
-              { name: "Aanchal M.", text: "Sitare Wargi has become my go-to for festive wear. Elegant, premium, and so flattering.", role: "Repeat Customer" },
-              { name: "Ritika K.", text: "Loved the packaging and the embroidery detail. Worth every rupee.", role: "Verified Buyer" },
+              {
+                name: "Priya S.",
+                text: "The fabric quality is unmatched. My co-ord set turned heads at the family function!",
+                role: "Verified Buyer",
+              },
+              {
+                name: "Aanchal M.",
+                text: "Sitare Wargi has become my go-to for festive wear. Elegant, premium, and so flattering.",
+                role: "Repeat Customer",
+              },
+              {
+                name: "Ritika K.",
+                text: "Loved the packaging and the embroidery detail. Worth every rupee.",
+                role: "Verified Buyer",
+              },
             ].map((t) => (
               <div key={t.name} className="bg-background p-6 shadow-card">
                 <div className="text-gold text-lg mb-3">★★★★★</div>
@@ -269,8 +338,17 @@ function Home() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
           {[productStrawberry, productNavy, productPink, productBlue, productStrawberry, productNavy].map((img, i) => (
-            <a key={i} href="https://instagram.com" className="aspect-square overflow-hidden bg-muted block group relative">
-              <img src={img.url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            <a
+              key={i}
+              href="https://instagram.com"
+              className="aspect-square overflow-hidden bg-muted block group relative"
+            >
+              <img
+                src={img.url}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/30 transition-colors" />
             </a>
           ))}
@@ -282,10 +360,22 @@ function Home() {
         <div className="max-w-2xl mx-auto px-4 text-center">
           <p className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Join the Sitare family</p>
           <h2 className="font-heading text-3xl sm:text-4xl">Be the first to shine</h2>
-          <p className="mt-3 text-primary-foreground/70 text-sm">Get early access to collections, exclusive offers, and styling stories — straight to your inbox.</p>
+          <p className="mt-3 text-primary-foreground/70 text-sm">
+            Get early access to collections, exclusive offers, and styling stories — straight to your inbox.
+          </p>
           <form className="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" required placeholder="Your email address" className="flex-1 bg-white/10 border border-white/20 px-5 py-3 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:border-gold" />
-            <button type="submit" className="bg-gold text-foreground px-8 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-primary transition-colors">Subscribe</button>
+            <input
+              type="email"
+              required
+              placeholder="Your email address"
+              className="flex-1 bg-white/10 border border-white/20 px-5 py-3 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:border-gold"
+            />
+            <button
+              type="submit"
+              className="bg-gold text-foreground px-8 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-primary transition-colors"
+            >
+              Subscribe
+            </button>
           </form>
         </div>
       </section>
