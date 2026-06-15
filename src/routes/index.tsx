@@ -162,13 +162,13 @@ function Home() {
               key={c.slug}
               to="/shop/$slug"
               params={{ slug: c.slug }}
-              className="group relative block aspect-square overflow-hidden bg-muted"
+              className="group relative block aspect-[3/4] overflow-hidden bg-muted"
             >
               <img
                 src={c.image}
                 alt={c.name}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
