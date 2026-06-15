@@ -184,7 +184,7 @@ function Home() {
       </section>
 
       {/* NEW ARRIVALS */}
-      <section className="py-16 bg-blush">
+      <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -195,8 +195,8 @@ function Home() {
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {products.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+            {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
       </section>
@@ -229,8 +229,8 @@ function Home() {
           <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Loved by Many</p>
           <h2 className="font-heading text-4xl sm:text-5xl">Bestsellers</h2>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {products.slice(0, 4).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+          {products.slice(0, 5).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
         </div>
       </section>
 

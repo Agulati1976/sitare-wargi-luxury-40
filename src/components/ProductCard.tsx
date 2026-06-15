@@ -50,14 +50,14 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </div>
       </Link>
 
-      <div className="pt-4 pb-2">
+      <div className="pt-3 pb-2">
         <Link to="/product/$slug" params={{ slug: product.slug }}>
-          <h3 className="text-sm sm:text-base text-foreground line-clamp-1 tracking-wide">{product.name}</h3>
+          <h3 className="text-[11px] sm:text-sm text-foreground line-clamp-2 sm:line-clamp-1 tracking-wide leading-snug">{product.name}</h3>
         </Link>
-        <div className="mt-3 flex items-baseline gap-2.5">
-          <span className="text-base sm:text-lg font-semibold text-foreground">{formatINR(product.price)}</span>
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="text-xs sm:text-base font-semibold text-foreground">{formatINR(product.price)}</span>
           {product.compare_at_price && product.compare_at_price > product.price && (
-            <span className="text-muted-foreground line-through text-xs sm:text-sm">
+            <span className="text-muted-foreground line-through text-[10px] sm:text-xs">
               MRP {formatINR(product.compare_at_price)}
             </span>
           )}
@@ -69,7 +69,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           e.preventDefault();
           addItem({ productId: product.id, name: product.name, slug: product.slug, price: product.price, image: img });
         }}
-        className="mt-2 w-full border border-foreground/80 text-foreground py-3 sm:py-3.5 text-[11px] sm:text-xs tracking-[0.22em] uppercase font-medium hover:bg-foreground hover:text-background transition-colors"
+        className="mt-1 w-full border border-foreground/80 text-foreground py-2 sm:py-3 text-[9px] sm:text-xs tracking-[0.18em] sm:tracking-[0.22em] uppercase font-medium hover:bg-foreground hover:text-background transition-colors"
       >
         Add to Cart
       </button>
