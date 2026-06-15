@@ -284,3 +284,27 @@
   color: var(--color-foreground);
   font-weight: 600;
 }
+.prose-like {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.prose-like img,
+.prose-like video,
+.prose-like iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.5em 0;
+}
+.prose-like table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose-like pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
