@@ -151,13 +151,12 @@ function Home() {
       </section>
 
       {/* SHOP BY COLLECTION — editorial tile grid */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Shop by Collection</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Explore Our World</h2>
-          <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">From everyday grace to festive grandeur — find your edit.</p>
+      <section className="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-5 sm:mb-6">
+          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Shop by Collection</p>
+          <h2 className="font-heading text-3xl sm:text-4xl">Explore Our World</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
           {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
@@ -172,8 +171,8 @@ function Home() {
                 className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                <div className="inline-block bg-black/35 backdrop-blur-sm px-4 py-2">
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                <div className="inline-block bg-black/35 backdrop-blur-sm px-3 py-1.5">
                   <p className="text-background text-xs sm:text-sm tracking-[0.3em] uppercase font-medium">
                     {c.name}
                   </p>
@@ -185,12 +184,12 @@ function Home() {
       </section>
 
       {/* NEW ARRIVALS */}
-      <section className="py-16 bg-background">
+      <section className="pt-2 pb-6 sm:pb-8 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
+          <div className="flex items-end justify-between mb-4 sm:mb-5">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Just In</p>
-              <h2 className="font-heading text-4xl sm:text-5xl">New Arrivals</h2>
+              <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Just In</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">New Arrivals</h2>
             </div>
             <Link to="/shop" className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-medium luxury-link">
               View all <ArrowRight className="h-4 w-4" />
@@ -198,14 +197,14 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
       </section>
 
       {/* PARTY QUEEN BANNER */}
-      <section className="mt-16">
+      <section className="mt-6 sm:mt-8">
         <Link to="/shop" className="block">
           <img
             src={partyQueenBanner.url}
@@ -214,23 +213,23 @@ function Home() {
             className="w-full h-auto object-cover"
           />
         </Link>
-        <div className="mt-4 px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+        <div className="mt-3 px-1 sm:px-2 lg:px-3">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={`pq-${p.id}`} product={p} />)}
           </div>
         </div>
       </section>
 
       {/* BESTSELLERS */}
-      <section className="py-16">
+      <section className="pt-8 sm:pt-10 pb-6 sm:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Loved by Many</p>
-            <h2 className="font-heading text-4xl sm:text-5xl">Bestsellers</h2>
+          <div className="text-center mb-5 sm:mb-6">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Loved by Many</p>
+            <h2 className="font-heading text-3xl sm:text-4xl">Bestsellers</h2>
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
           </div>
         </div>
