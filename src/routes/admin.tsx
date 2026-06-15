@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { claimAdmin, checkIsAdmin } from "@/lib/admin.functions";
 import { ensureProductBucket } from "@/lib/admin/storage.functions";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { Menu } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 

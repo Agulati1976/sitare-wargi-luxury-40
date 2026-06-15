@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, CheckCircle, Truck, PackageCheck, XCircle } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { getOrder, updateOrder } from "@/lib/admin/orders.functions";
 import { formatINR } from "@/lib/cart";
 

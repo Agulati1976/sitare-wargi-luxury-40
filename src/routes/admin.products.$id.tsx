@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { ProductEditor, emptyForm, type ProductFormValue } from "@/components/admin/ProductEditor";
 import { upsertProduct, getProductAdmin } from "@/lib/admin/products.functions";
 import { listCategoriesAdmin } from "@/lib/admin/categories.functions";

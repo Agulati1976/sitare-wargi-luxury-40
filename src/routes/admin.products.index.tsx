@@ -5,7 +5,7 @@ import { listProductsAdmin, deleteProduct, duplicateProduct } from "@/lib/admin/
 import { formatINR } from "@/lib/cart";
 import { Plus, Trash2, Copy, Search } from "lucide-react";
 import { useState, useMemo } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 
 export const Route = createFileRoute("/admin/products/")({
   component: ProductsListPage,
