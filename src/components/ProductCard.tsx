@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <div className="group relative flex flex-col">
       <Link to="/product/$slug" params={{ slug: product.slug }} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+        <div className="relative aspect-[2/3] overflow-hidden bg-muted">
           <img
             src={img}
             alt={product.name}
