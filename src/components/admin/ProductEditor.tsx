@@ -3,6 +3,7 @@ import { Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { notify } from "@/lib/notify";
 import { uploadProductImage, deleteProductImage, filenameFromUrl } from "@/utils/imageUpload";
+import { RichTextEditor } from "./RichTextEditor";
 
 
 export type EditorOption = { name: string; values: string[] };
