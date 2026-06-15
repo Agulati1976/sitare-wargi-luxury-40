@@ -68,22 +68,9 @@ function Home() {
 
   return (
     <SiteLayout>
-      {/* HERO — banner only (responsive desktop/mobile) */}
-      <section className="relative">
-        <Link to="/shop" aria-label="Shop the Floral Grace Co-ord Set" className="block">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={heroMobile.url} />
-            <img
-              src={heroDesktop.url}
-              alt="Floral Grace Co-ord Set — Sitare Wargi"
-              width={1920}
-              height={1080}
-              className="w-full h-auto block"
-              fetchPriority="high"
-            />
-          </picture>
-        </Link>
-      </section>
+      {/* HERO — carousel (responsive desktop/mobile) */}
+      <HeroCarousel />
+
 
       {/* TRUST STRIP */}
       <section className="border-y border-border">
