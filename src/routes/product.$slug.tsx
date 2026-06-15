@@ -261,7 +261,7 @@ function ProductPage() {
         {related && related.length > 0 && (
           <div className="mt-16">
             <h2 className="font-heading text-3xl sm:text-4xl text-center text-primary mb-8">You May Also Love!</h2>
-            <div className="grid grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3">
               {related.slice(0, 10).map((p) => (
                 <ProductCard key={p.id} product={{ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }} />
               ))}
