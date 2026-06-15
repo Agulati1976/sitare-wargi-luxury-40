@@ -151,13 +151,12 @@ function Home() {
       </section>
 
       {/* SHOP BY COLLECTION — editorial tile grid */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Shop by Collection</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Explore Our World</h2>
-          <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">From everyday grace to festive grandeur — find your edit.</p>
+      <section className="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-5 sm:mb-6">
+          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Shop by Collection</p>
+          <h2 className="font-heading text-3xl sm:text-4xl">Explore Our World</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
           {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
@@ -172,8 +171,8 @@ function Home() {
                 className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                <div className="inline-block bg-black/35 backdrop-blur-sm px-4 py-2">
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                <div className="inline-block bg-black/35 backdrop-blur-sm px-3 py-1.5">
                   <p className="text-background text-xs sm:text-sm tracking-[0.3em] uppercase font-medium">
                     {c.name}
                   </p>
@@ -185,12 +184,12 @@ function Home() {
       </section>
 
       {/* NEW ARRIVALS */}
-      <section className="py-16 bg-background">
+      <section className="pt-2 pb-6 sm:pb-8 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
+          <div className="flex items-end justify-between mb-4 sm:mb-5">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Just In</p>
-              <h2 className="font-heading text-4xl sm:text-5xl">New Arrivals</h2>
+              <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Just In</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">New Arrivals</h2>
             </div>
             <Link to="/shop" className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-medium luxury-link">
               View all <ArrowRight className="h-4 w-4" />
@@ -198,14 +197,14 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
       </section>
 
       {/* PARTY QUEEN BANNER */}
-      <section className="mt-16">
+      <section className="mt-6 sm:mt-8">
         <Link to="/shop" className="block">
           <img
             src={partyQueenBanner.url}
@@ -214,45 +213,45 @@ function Home() {
             className="w-full h-auto object-cover"
           />
         </Link>
-        <div className="mt-4 px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+        <div className="mt-3 px-1 sm:px-2 lg:px-3">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={`pq-${p.id}`} product={p} />)}
           </div>
         </div>
       </section>
 
       {/* BESTSELLERS */}
-      <section className="py-16">
+      <section className="pt-8 sm:pt-10 pb-6 sm:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Loved by Many</p>
-            <h2 className="font-heading text-4xl sm:text-5xl">Bestsellers</h2>
+          <div className="text-center mb-5 sm:mb-6">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Loved by Many</p>
+            <h2 className="font-heading text-3xl sm:text-4xl">Bestsellers</h2>
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 4).map((p) => <ProductCard key={`b-${p.id}`} product={p} />)}
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-20 bg-blush">
+      <section className="py-10 sm:py-12 bg-blush">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">Our Sitaras Say</p>
-            <h2 className="font-heading text-4xl sm:text-5xl">Words of Love</h2>
+          <div className="text-center mb-6 sm:mb-8">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Our Sitaras Say</p>
+            <h2 className="font-heading text-3xl sm:text-4xl">Words of Love</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
               { name: "Priya S.", text: "The fabric quality is unmatched. My co-ord set turned heads at the family function!", role: "Verified Buyer" },
               { name: "Aanchal M.", text: "Sitare Wargi has become my go-to for festive wear. Elegant, premium, and so flattering.", role: "Repeat Customer" },
               { name: "Ritika K.", text: "Loved the packaging and the embroidery detail. Worth every rupee.", role: "Verified Buyer" },
             ].map((t) => (
-              <div key={t.name} className="bg-background p-8 shadow-card">
-                <div className="text-gold text-lg mb-4">★★★★★</div>
+              <div key={t.name} className="bg-background p-6 shadow-card">
+                <div className="text-gold text-lg mb-3">★★★★★</div>
                 <p className="text-foreground/80 leading-relaxed text-sm italic">"{t.text}"</p>
-                <div className="mt-6 pt-6 border-t border-border">
+                <div className="mt-4 pt-4 border-t border-border">
                   <p className="font-medium text-sm">{t.name}</p>
                   <p className="text-xs text-muted-foreground">{t.role}</p>
                 </div>
@@ -263,10 +262,10 @@ function Home() {
       </section>
 
       {/* INSTAGRAM */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-3">@sitarewargi</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Follow Our Journey</h2>
+      <section className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-6">
+          <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">@sitarewargi</p>
+          <h2 className="font-heading text-3xl sm:text-4xl">Follow Our Journey</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
           {[productStrawberry, productNavy, productPink, productBlue, productStrawberry, productNavy].map((img, i) => (
@@ -279,14 +278,14 @@ function Home() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="py-20 bg-primary text-primary-foreground">
+      <section className="py-12 sm:py-14 bg-primary text-primary-foreground">
         <div className="max-w-2xl mx-auto px-4 text-center">
-          <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">Join the Sitare family</p>
-          <h2 className="font-heading text-4xl sm:text-5xl">Be the first to shine</h2>
-          <p className="mt-4 text-primary-foreground/70 text-sm">Get early access to collections, exclusive offers, and styling stories — straight to your inbox.</p>
-          <form className="mt-8 flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" required placeholder="Your email address" className="flex-1 bg-white/10 border border-white/20 px-5 py-4 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:border-gold" />
-            <button type="submit" className="bg-gold text-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-primary transition-colors">Subscribe</button>
+          <p className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Join the Sitare family</p>
+          <h2 className="font-heading text-3xl sm:text-4xl">Be the first to shine</h2>
+          <p className="mt-3 text-primary-foreground/70 text-sm">Get early access to collections, exclusive offers, and styling stories — straight to your inbox.</p>
+          <form className="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+            <input type="email" required placeholder="Your email address" className="flex-1 bg-white/10 border border-white/20 px-5 py-3 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:border-gold" />
+            <button type="submit" className="bg-gold text-foreground px-8 py-3 text-xs tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-primary transition-colors">Subscribe</button>
           </form>
         </div>
       </section>
