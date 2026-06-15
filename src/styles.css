@@ -199,3 +199,88 @@
     to { transform: translateX(-50%); }
   }
 }
+
+/* Quill rich editor theming */
+.rich-editor .ql-toolbar {
+  border-color: var(--color-border);
+  background: var(--color-muted);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+.rich-editor .ql-container {
+  border-color: var(--color-border);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+.rich-editor .ql-editor {
+  min-height: 200px;
+}
+.rich-editor .ql-editor.ql-blank::before {
+  color: var(--color-muted-foreground);
+  font-style: normal;
+}
+.rich-editor .ql-stroke {
+  stroke: var(--color-foreground);
+}
+.rich-editor .ql-fill {
+  fill: var(--color-foreground);
+}
+.rich-editor .ql-picker {
+  color: var(--color-foreground);
+}
+.rich-editor .ql-picker-options {
+  background: var(--color-background);
+  border-color: var(--color-border);
+}
+.rich-editor .ql-active .ql-stroke {
+  stroke: var(--color-primary);
+}
+.rich-editor .ql-active .ql-fill {
+  fill: var(--color-primary);
+}
+.rich-editor .ql-active {
+  color: var(--color-primary);
+}
+
+/* Rendered HTML description styles */
+.prose-like h1,
+.prose-like h2,
+.prose-like h3,
+.prose-like h4 {
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+.prose-like p {
+  margin-bottom: 0.75em;
+}
+.prose-like ul,
+.prose-like ol {
+  margin-bottom: 0.75em;
+  padding-left: 1.5em;
+}
+.prose-like ul {
+  list-style-type: disc;
+}
+.prose-like ol {
+  list-style-type: decimal;
+}
+.prose-like a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.prose-like blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 1em;
+  margin-left: 0;
+  color: var(--color-muted-foreground);
+}
+.prose-like strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}

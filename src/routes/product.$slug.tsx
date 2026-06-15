@@ -165,7 +165,10 @@ function ProductPage() {
               {display.description && (
                 <div>
                   <h3 className="font-heading text-lg mb-2">Description</h3>
-                  <p className="text-muted-foreground leading-relaxed">{display.description}</p>
+                  <div
+                    className="text-muted-foreground leading-relaxed prose-like"
+                    dangerouslySetInnerHTML={{ __html: display.description }}
+                  />
                 </div>
               )}
               {display.fabric && (

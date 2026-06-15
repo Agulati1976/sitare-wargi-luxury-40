@@ -3,6 +3,7 @@ import { Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { notify } from "@/lib/notify";
 import { uploadProductImage, deleteProductImage, filenameFromUrl } from "@/utils/imageUpload";
+import { RichTextEditor } from "./RichTextEditor";
 
 
 export type EditorOption = { name: string; values: string[] };
@@ -137,7 +138,11 @@ export function ProductEditor({
             <input required value={value.name} onChange={(e) => set("name", e.target.value)} className="input" placeholder="e.g. Strawberry Embroidered Co-ord Set" />
           </Field>
           <Field label="Description">
-            <textarea rows={5} value={value.description} onChange={(e) => set("description", e.target.value)} className="input" placeholder="Tell customers about this product…" />
+            <RichTextEditor
+              value={value.description}
+              onChange={(html) => set("description", html)}
+              placeholder="Tell customers about this product…"
+            />
           </Field>
           <div className="grid sm:grid-cols-2 gap-3">
             <Field label="Fabric">
