@@ -83,6 +83,27 @@ export function Header() {
           ))}
         </nav>
       </div>
+
+      {/* Mobile sticky collections strip */}
+      <div className="lg:hidden border-t border-border bg-background/95">
+        <div className="flex gap-4 overflow-x-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {mobileCollections.map((c) => (
+            <Link
+              key={c.slug}
+              to="/shop/$slug"
+              params={{ slug: c.slug }}
+              className="flex flex-col items-center gap-1.5 flex-shrink-0 w-16"
+            >
+              <div className="h-16 w-16 rounded-full overflow-hidden bg-muted ring-1 ring-border">
+                <img src={c.image} alt={c.name} loading="lazy" className="h-full w-full object-cover object-top" />
+              </div>
+              <span className="text-[10px] tracking-[0.1em] uppercase font-medium text-foreground/80 text-center leading-tight">
+                {c.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </header>
 
     {/* Mobile drawer - rendered outside sticky header to avoid stacking context issues */}
