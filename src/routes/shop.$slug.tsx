@@ -72,7 +72,7 @@ function CategoryPage() {
         {category?.description && <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">{category.description}</p>}
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
           {items.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </div>
