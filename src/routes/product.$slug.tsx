@@ -111,7 +111,7 @@ function ProductPage() {
 
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 min-w-0 items-start">
           {/* Gallery */}
-          <div>
+          <div className="flex-1 min-w-0">
             <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-3 min-w-0">
               {images.length > 1 && (
                 <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[600px] lg:w-20 shrink-0">
