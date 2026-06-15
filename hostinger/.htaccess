@@ -1,0 +1,46 @@
+# ---------- Hostinger CDN: cdn.sitarewargi.com ----------
+
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ---------- CORS ----------
+# Allow only known origins to call the upload API
+SetEnvIf Origin "^https://(sitarewargi\.com|www\.sitarewargi\.com|.*\.lovable\.app|.*\.lovableproject\.com)$" CORS_ALLOW_ORIGIN=$0
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "%{CORS_ALLOW_ORIGIN}e" env=CORS_ALLOW_ORIGIN
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS" env=CORS_ALLOW_ORIGIN
+    Header set Access-Control-Allow-Headers "Content-Type, X-Upload-Token" env=CORS_ALLOW_ORIGIN
+    Header set Access-Control-Max-Age "86400" env=CORS_ALLOW_ORIGIN
+    Header set Vary "Origin"
+</IfModule>
+
+# Short-circuit CORS preflight so PHP doesn't have to handle it
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=204,L]
+
+# ---------- Long-cache for static assets ----------
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|avif)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header unset Pragma
+    </FilesMatch>
+</IfModule>
+
+# ---------- Lock down /assets ----------
+# Deny ANY PHP execution inside the assets folder (defense-in-depth in case
+# someone uploads a malicious .php disguised as an image).
+<Directory "assets">
+    <FilesMatch "\.(php|phtml|php5|phps|pl|py|cgi|sh)$">
+        Require all denied
+    </FilesMatch>
+    Options -ExecCGI -Indexes
+    AddType text/plain .php .phtml .php5 .phps .pl .py .cgi .sh
+</Directory>
+
+# Block hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
