@@ -50,7 +50,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </div>
       </Link>
 
-      <div className="pt-3 pb-2">
+      <div className="pt-3 pb-2 flex-1 flex flex-col">
         <Link to="/product/$slug" params={{ slug: product.slug }}>
           <h3 className="text-[11px] sm:text-sm text-foreground line-clamp-2 sm:line-clamp-1 tracking-wide leading-snug">{product.name}</h3>
         </Link>
