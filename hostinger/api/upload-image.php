@@ -1,5 +1,5 @@
 <?php
-$UPLOAD_TOKEN = 'PASTE_YOUR_LONG_RANDOM_TOKEN_HERE';
+$UPLOAD_TOKEN = 'token_RdttLwA7pEt7mF4s2R7lOhRrRdDU89bE';
 
 // ---------- CORS (mirrors .htaccess, kept here for safety) ----------
 $allowedOriginPatterns = [
