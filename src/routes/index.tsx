@@ -196,7 +196,9 @@ function Home() {
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+        </div>
+        <div className="px-1 sm:px-2 lg:px-3">
+          <div className="grid grid-cols-4 lg:grid-cols-5 gap-1 sm:gap-2">
             {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </div>
