@@ -111,7 +111,7 @@ function ProductPage() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 min-w-0 items-start">
           {/* Gallery */}
-          <div className="flex flex-col-reverse lg:flex-row gap-3 min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-3 min-w-0 lg:sticky lg:top-24">
             {images.length > 1 && (
               <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[600px] lg:w-20 shrink-0">
                 {images.map((src, i) => (
