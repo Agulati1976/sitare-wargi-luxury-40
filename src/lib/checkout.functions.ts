@@ -104,5 +104,37 @@ export const placeOrder = createServerFn({ method: "POST" })
       }
     }
 
+    // Fire-and-forget order emails (don't block checkout on email failure)
+    try {
+      const { sendEmail } = await import("./emails/resend.server");
+      const { customerOrderEmail, adminOrderEmail } = await import("./emails/templates.server");
+      const payload = {
+        order_number: order.order_number as string,
+        customer_name: data.shipping.full_name,
+        customer_email: data.email,
+        customer_phone: data.shipping.phone,
+        items: data.items.map((i) => ({
+          name: i.name,
+          variant_label: i.variant_label ?? null,
+          quantity: i.quantity,
+          price: i.price,
+          image_url: i.image_url ?? null,
+        })),
+        subtotal,
+        shipping_fee: data.shipping_fee,
+        total,
+        shipping_address: { ...data.shipping, country: data.shipping.country ?? "India" },
+        payment_method: "cod",
+      };
+      const customer = customerOrderEmail(payload);
+      const admin = adminOrderEmail(payload);
+      await Promise.allSettled([
+        sendEmail({ to: data.email, subject: customer.subject, html: customer.html, reply_to: "hello@sitarewargi.com" }),
+        sendEmail({ to: "hello@sitarewargi.com", subject: admin.subject, html: admin.html, reply_to: data.email }),
+      ]);
+    } catch (e) {
+      console.error("[checkout] order emails failed", e);
+    }
+
     return { id: order.id, order_number: order.order_number };
   });
