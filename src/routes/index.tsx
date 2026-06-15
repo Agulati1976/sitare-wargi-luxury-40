@@ -11,6 +11,7 @@ import hero2Desktop from "@/assets/hero2-desktop.png.asset.json";
 import hero2Mobile from "@/assets/hero2-mobile.png.asset.json";
 import featuredImg from "@/assets/featured-collection.jpg";
 import dressCollection from "@/assets/dress-collection.png.asset.json";
+import shirtCollection from "@/assets/shirt-collection.png.asset.json";
 import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
 import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
 import productPink from "@/assets/product-pink-leaf.jpg.asset.json";
@@ -39,7 +40,7 @@ const SAMPLE_PRODUCTS: ProductCardData[] = [
 const CATEGORIES = [
   { slug: "suits", name: "Suits", image: productPink.url },
   { slug: "co-ord-sets", name: "Co-ord Sets", image: productNavy.url },
-  { slug: "sarees", name: "Sarees", image: featuredImg },
+  { slug: "shirts", name: "Shirts", image: shirtCollection.url },
   { slug: "dresses", name: "Dresses", image: dressCollection.url },
   { slug: "kurtis", name: "Kurtis", image: productPink.url },
   { slug: "dupattas", name: "Dupattas", image: productBlue.url },
