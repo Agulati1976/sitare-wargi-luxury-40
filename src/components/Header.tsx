@@ -67,14 +67,14 @@ export function Header() {
             <button aria-label="Wishlist" className="hover:text-primary transition-colors">
               <Heart className="h-5 w-5" />
             </button>
-            <Link to="/cart" aria-label="Cart" className="relative hover:text-primary transition-colors">
+            <button onClick={openCart} aria-label="Cart" className="relative hover:text-primary transition-colors">
               <ShoppingBag className="h-5 w-5" />
               {count > 0 && (
                 <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-semibold rounded-full h-5 w-5 flex items-center justify-center">
                   {count}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
 
