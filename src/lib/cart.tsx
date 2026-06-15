@@ -22,7 +22,13 @@ type CartCtx = {
   clear: () => void;
   total: number;
   count: number;
+  isOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
+  setOpen: (v: boolean) => void;
 };
+
+export const FREE_SHIPPING_THRESHOLD = 1499;
 
 const Ctx = createContext<CartCtx | null>(null);
 
@@ -42,6 +48,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {}
   }, [items]);
 
+  const [isOpen, setOpen] = useState(false);
+  const openCart = () => setOpen(true);
+  const closeCart = () => setOpen(false);
+
   const addItem: CartCtx["addItem"] = (item) => {
     const id = `${item.productId}-${item.variantId ?? item.size ?? "default"}`;
     setItems((prev) => {
@@ -51,6 +61,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return [...prev, { ...item, id, quantity: item.quantity ?? 1 }];
     });
+    setOpen(true);
   };
 
   const removeItem = (id: string) => setItems((prev) => prev.filter((p) => p.id !== id));
@@ -61,7 +72,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const count = items.reduce((s, i) => s + i.quantity, 0);
 
-  return <Ctx.Provider value={{ items, addItem, removeItem, updateQuantity, clear, total, count }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ items, addItem, removeItem, updateQuantity, clear, total, count, isOpen, openCart, closeCart, setOpen }}>{children}</Ctx.Provider>;
 }
 
 export function useCart() {
