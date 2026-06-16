@@ -29,6 +29,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             alt={product.name}
             loading="lazy"
             decoding="async"
+            sizes="(max-width: 768px) 50vw, 20vw"
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }}
             className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           />
@@ -37,6 +38,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             alt=""
             loading="lazy"
             decoding="async"
+            sizes="(max-width: 768px) 50vw, 20vw"
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }}
             className="absolute inset-0 h-full w-full object-cover object-top opacity-0 group-hover:opacity-100 transition-opacity duration-700"
           />
