@@ -71,9 +71,11 @@ export async function uploadProductImage(
     return { success: false, error: `File too large (max 5 MB)` };
   }
 
-  const filename = makeFilename(productSlug, file.name);
+  // Compress to WebP (resize to max 1200px) before upload for faster page loads.
+  const compressed = await compressImage(file);
+  const filename = makeFilename(productSlug, compressed.name);
   const form = new FormData();
-  form.append("image", file);
+  form.append("image", compressed);
   form.append("filename", filename);
 
   try {
