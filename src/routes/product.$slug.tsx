@@ -18,7 +18,7 @@ import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, formatINR } from "@/lib/cart";
 import { notify } from "@/lib/notify";
-import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
+import productStrawberry from "@/assets/product-strawberry.webp.asset.json";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => ({

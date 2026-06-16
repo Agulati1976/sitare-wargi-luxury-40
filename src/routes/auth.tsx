@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { notify } from "@/lib/notify";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoAsset from "@/assets/logo.webp.asset.json";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/auth")({
