@@ -149,7 +149,7 @@ function ProductPage() {
                 </div>
               )}
               <div className="flex-1 aspect-[3/4] bg-muted overflow-hidden min-w-0">
-                <img src={images[imgIdx]} alt={display.name} className="h-full w-full object-cover" />
+                <img src={images[imgIdx]} alt={display.name} loading="eager" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }} className="h-full w-full object-cover" />
               </div>
             </div>
           </div>
