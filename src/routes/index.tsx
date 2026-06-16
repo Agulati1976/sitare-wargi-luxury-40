@@ -206,7 +206,7 @@ function Home() {
           <p className="text-xs tracking-[0.3em] uppercase text-primary font-medium mb-2">Shop by Collection</p>
           <h2 className="font-heading text-3xl sm:text-4xl">Explore Our World</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3">
           {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
