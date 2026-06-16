@@ -5,21 +5,21 @@ import { ArrowRight, Sparkles, Truck, ShieldCheck, RefreshCw } from "lucide-reac
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
-import heroDesktop from "@/assets/hero-desktop.png.asset.json";
-import heroMobile from "@/assets/hero-mobile.png.asset.json";
-import hero2Desktop from "@/assets/hero2-desktop.png.asset.json";
-import hero2Mobile from "@/assets/hero2-mobile.png.asset.json";
-import partyQueenBanner from "@/assets/party-queen-banner.png.asset.json";
-import dressCollection from "@/assets/dress-collection.png.asset.json";
-import shirtCollection from "@/assets/shirt-collection.png.asset.json";
-import suitsCollection from "@/assets/suits-collection.png.asset.json";
-import coordsetsCollection from "@/assets/coordsets-collection.png.asset.json";
-import kurtisCollection from "@/assets/kurtis-collection.png.asset.json";
-import denimsCollection from "@/assets/denims-collection.jpg.asset.json";
-import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
-import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
-import productPink from "@/assets/product-pink-leaf.jpg.asset.json";
-import productBlue from "@/assets/product-blue-embroidered.jpg.asset.json";
+import heroDesktop from "@/assets/hero-desktop.webp.asset.json";
+import heroMobile from "@/assets/hero-mobile.webp.asset.json";
+import hero2Desktop from "@/assets/hero2-desktop.webp.asset.json";
+import hero2Mobile from "@/assets/hero2-mobile.webp.asset.json";
+import partyQueenBanner from "@/assets/party-queen-banner.webp.asset.json";
+import dressCollection from "@/assets/dress-collection.webp.asset.json";
+import shirtCollection from "@/assets/shirt-collection.webp.asset.json";
+import suitsCollection from "@/assets/suits-collection.webp.asset.json";
+import coordsetsCollection from "@/assets/coordsets-collection.webp.asset.json";
+import kurtisCollection from "@/assets/kurtis-collection.webp.asset.json";
+import denimsCollection from "@/assets/denims-collection.webp.asset.json";
+import productStrawberry from "@/assets/product-strawberry.webp.asset.json";
+import productNavy from "@/assets/product-navy-floral.webp.asset.json";
+import productPink from "@/assets/product-pink-leaf.webp.asset.json";
+import productBlue from "@/assets/product-blue-embroidered.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,7 +33,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Sitare Wargi — Premium Indian Ethnic Wear" },
       { property: "og:description", content: "Luxury Indian fashion crafted for the modern woman." },
     ],
-    links: [{ rel: "preload", as: "image", href: heroDesktop.url, fetchPriority: "high" } as any],
+    links: [
+      { rel: "preload", as: "image", href: heroDesktop.url, fetchPriority: "high", media: "(min-width: 768px)" } as any,
+      { rel: "preload", as: "image", href: heroMobile.url, fetchPriority: "high", media: "(max-width: 767px)" } as any,
+    ],
   }),
   component: Home,
 });

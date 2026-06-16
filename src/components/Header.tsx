@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Search, ShoppingBag, User, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoAsset from "@/assets/logo.png.asset.json";
-import suitsCollection from "@/assets/suits-collection.png.asset.json";
-import coordsetsCollection from "@/assets/coordsets-collection.png.asset.json";
-import shirtCollection from "@/assets/shirt-collection.png.asset.json";
-import dressCollection from "@/assets/dress-collection.png.asset.json";
-import kurtisCollection from "@/assets/kurtis-collection.png.asset.json";
-import denimsCollection from "@/assets/denims-collection.jpg.asset.json";
+import logoAsset from "@/assets/logo.webp.asset.json";
+import suitsCollection from "@/assets/suits-collection.webp.asset.json";
+import coordsetsCollection from "@/assets/coordsets-collection.webp.asset.json";
+import shirtCollection from "@/assets/shirt-collection.webp.asset.json";
+import dressCollection from "@/assets/dress-collection.webp.asset.json";
+import kurtisCollection from "@/assets/kurtis-collection.webp.asset.json";
+import denimsCollection from "@/assets/denims-collection.webp.asset.json";
 import { useCart } from "@/lib/cart";
 
 const mobileCollections = [

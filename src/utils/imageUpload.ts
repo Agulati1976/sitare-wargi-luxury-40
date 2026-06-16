@@ -30,6 +30,29 @@ function makeFilename(productSlug: string, originalName: string): string {
   return `${safeSlug}-${ts}-${rand}.${safeExt}`;
 }
 
+async function compressImage(file: File, maxWidth = 1200, quality = 0.82): Promise<File> {
+  if (typeof window === "undefined") return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxWidth / bitmap.width);
+    const w = Math.round(bitmap.width * scale);
+    const h = Math.round(bitmap.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    const blob: Blob | null = await new Promise((r) => canvas.toBlob(r, "image/webp", quality));
+    if (!blob || blob.size >= file.size) return file;
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
+
 export async function uploadProductImage(
   file: File,
   productSlug: string,
@@ -48,9 +71,11 @@ export async function uploadProductImage(
     return { success: false, error: `File too large (max 5 MB)` };
   }
 
-  const filename = makeFilename(productSlug, file.name);
+  // Compress to WebP (resize to max 1200px) before upload for faster page loads.
+  const compressed = await compressImage(file);
+  const filename = makeFilename(productSlug, compressed.name);
   const form = new FormData();
-  form.append("image", file);
+  form.append("image", compressed);
   form.append("filename", filename);
 
   try {

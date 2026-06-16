@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
-import productStrawberry from "@/assets/product-strawberry.jpg.asset.json";
-import productNavy from "@/assets/product-navy-floral.jpg.asset.json";
-import productPink from "@/assets/product-pink-leaf.jpg.asset.json";
-import productBlue from "@/assets/product-blue-embroidered.jpg.asset.json";
+import productStrawberry from "@/assets/product-strawberry.webp.asset.json";
+import productNavy from "@/assets/product-navy-floral.webp.asset.json";
+import productPink from "@/assets/product-pink-leaf.webp.asset.json";
+import productBlue from "@/assets/product-blue-embroidered.webp.asset.json";
 
 export const Route = createFileRoute("/shop/$slug")({
   head: ({ params }) => {
