@@ -92,7 +92,7 @@ function shell(title: string, preheader: string, inner: string) {
       ${inner}
       <tr>
         <td style="padding:20px 28px;background:#fafafa;border-top:1px solid ${BRAND.border};text-align:center;color:${BRAND.muted};font-size:12px;line-height:1.6;">
-          Questions? Reply to this email or write to <a href="mailto:hello@sitarewargi.com" style="color:${BRAND.primary};">hello@sitarewargi.com</a><br/>
+          Questions? Reply to this email or write to <a href="mailto:hello@mail.sitarewargi.com" style="color:${BRAND.primary};">hello@mail.sitarewargi.com</a><br/>
           © ${new Date().getFullYear()} ${BRAND.name}. All rights reserved.
         </td>
       </tr>

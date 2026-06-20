@@ -47,7 +47,7 @@ export function Footer() {
           <div>
             <h4 className="font-heading text-base mb-4">Contact</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> hello@sitarewargi.com</li>
+              <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> hello@mail.sitarewargi.com</li>
               <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> +91 98765 43210</li>
               <li className="text-xs leading-relaxed pt-2">Mon — Sat, 10am — 7pm IST</li>
             </ul>

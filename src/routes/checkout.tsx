@@ -12,7 +12,6 @@ import { CheckCircle2, CreditCard, Banknote } from "lucide-react";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [{ title: "Checkout — Sitare Wargi" }, { name: "robots", content: "noindex" }],
-    scripts: [{ src: "https://checkout.razorpay.com/v1/checkout.js", async: true }],
   }),
   component: CheckoutPage,
 });
