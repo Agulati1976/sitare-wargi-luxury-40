@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X, ShoppingBag, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { useCart, formatINR, FREE_SHIPPING_THRESHOLD } from "@/lib/cart";
+import { useCart, formatINR } from "@/lib/cart";
 
 export function CartDrawer() {
   const { items, isOpen, setOpen, closeCart, updateQuantity, removeItem, total, count } = useCart();
