@@ -187,7 +187,7 @@ function Home() {
       <section className="border-y border-border">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 px-4 sm:px-6 lg:px-8">
           {[
-            { icon: Truck, label: "Free Shipping", sub: "On orders above ₹1499" },
+            { icon: Truck, label: "Free Shipping", sub: "Across India" },
             { icon: ShieldCheck, label: "Secure Payment", sub: "100% protected checkout" },
             { icon: RefreshCw, label: "Easy Returns", sub: "7-day return policy" },
             { icon: Sparkles, label: "Handcrafted", sub: "Made with love in India" },
