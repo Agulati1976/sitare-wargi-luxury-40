@@ -9,7 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as SizeGuideRouteImport } from './routes/size-guide'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
+import { Route as ReturnExchangeRouteImport } from './routes/return-exchange'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -28,9 +33,34 @@ import { Route as AdminProductsIdRouteImport } from './routes/admin.products.$id
 import { Route as AdminOrdersIdRouteImport } from './routes/admin.orders.$id'
 import { Route as AdminCustomersIdRouteImport } from './routes/admin.customers.$id'
 
+const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
+  id: '/terms-of-service',
+  path: '/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizeGuideRoute = SizeGuideRouteImport.update({
+  id: '/size-guide',
+  path: '/size-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
+  id: '/shipping-policy',
+  path: '/shipping-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnExchangeRoute = ReturnExchangeRouteImport.update({
+  id: '/return-exchange',
+  path: '/return-exchange',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -125,7 +155,12 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/return-exchange': typeof ReturnExchangeRoute
+  '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRouteWithChildren
+  '/size-guide': typeof SizeGuideRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -144,6 +179,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/return-exchange': typeof ReturnExchangeRoute
+  '/shipping-policy': typeof ShippingPolicyRoute
+  '/size-guide': typeof SizeGuideRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -164,7 +204,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/return-exchange': typeof ReturnExchangeRoute
+  '/shipping-policy': typeof ShippingPolicyRoute
   '/shop': typeof ShopRouteWithChildren
+  '/size-guide': typeof SizeGuideRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/product/$slug': typeof ProductSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -186,7 +231,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/privacy-policy'
+    | '/return-exchange'
+    | '/shipping-policy'
     | '/shop'
+    | '/size-guide'
+    | '/terms-of-service'
     | '/admin/categories'
     | '/product/$slug'
     | '/shop/$slug'
@@ -205,6 +255,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/privacy-policy'
+    | '/return-exchange'
+    | '/shipping-policy'
+    | '/size-guide'
+    | '/terms-of-service'
     | '/admin/categories'
     | '/product/$slug'
     | '/shop/$slug'
@@ -224,7 +279,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/checkout'
+    | '/privacy-policy'
+    | '/return-exchange'
+    | '/shipping-policy'
     | '/shop'
+    | '/size-guide'
+    | '/terms-of-service'
     | '/admin/categories'
     | '/product/$slug'
     | '/shop/$slug'
@@ -245,17 +305,57 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ReturnExchangeRoute: typeof ReturnExchangeRoute
+  ShippingPolicyRoute: typeof ShippingPolicyRoute
   ShopRoute: typeof ShopRouteWithChildren
+  SizeGuideRoute: typeof SizeGuideRoute
+  TermsOfServiceRoute: typeof TermsOfServiceRoute
   ProductSlugRoute: typeof ProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms-of-service': {
+      id: '/terms-of-service'
+      path: '/terms-of-service'
+      fullPath: '/terms-of-service'
+      preLoaderRoute: typeof TermsOfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/size-guide': {
+      id: '/size-guide'
+      path: '/size-guide'
+      fullPath: '/size-guide'
+      preLoaderRoute: typeof SizeGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping-policy': {
+      id: '/shipping-policy'
+      path: '/shipping-policy'
+      fullPath: '/shipping-policy'
+      preLoaderRoute: typeof ShippingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/return-exchange': {
+      id: '/return-exchange'
+      path: '/return-exchange'
+      fullPath: '/return-exchange'
+      preLoaderRoute: typeof ReturnExchangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -424,7 +524,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ReturnExchangeRoute: ReturnExchangeRoute,
+  ShippingPolicyRoute: ShippingPolicyRoute,
   ShopRoute: ShopRouteWithChildren,
+  SizeGuideRoute: SizeGuideRoute,
+  TermsOfServiceRoute: TermsOfServiceRoute,
   ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport
