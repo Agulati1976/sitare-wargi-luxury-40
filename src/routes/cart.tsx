@@ -10,7 +10,7 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { items, updateQuantity, removeItem, total } = useCart();
-  const shipping = total >= 1499 || total === 0 ? 0 : 99;
+  const shipping = 0;
   const grand = total + shipping;
 
   return (

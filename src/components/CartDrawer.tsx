@@ -2,15 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X, ShoppingBag, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { useCart, formatINR, FREE_SHIPPING_THRESHOLD } from "@/lib/cart";
+import { useCart, formatINR } from "@/lib/cart";
 
 export function CartDrawer() {
   const { items, isOpen, setOpen, closeCart, updateQuantity, removeItem, total, count } = useCart();
-
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - total);
-  const progress = Math.min(100, (total / FREE_SHIPPING_THRESHOLD) * 100);
-  const freeShip = remaining === 0 && total > 0;
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
@@ -23,22 +18,11 @@ export function CartDrawer() {
           </div>
         </SheetHeader>
 
-        {/* Free shipping progress */}
+        {/* Free shipping note */}
         <div className="px-5 py-4 border-b border-border bg-muted/30">
-          {total === 0 ? (
-            <p className="text-xs text-muted-foreground tracking-wide">
-              Add {formatINR(FREE_SHIPPING_THRESHOLD)} to unlock <span className="font-semibold text-foreground">FREE delivery</span>
-            </p>
-          ) : freeShip ? (
-            <p className="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5" /> Congrats! You've unlocked FREE delivery
-            </p>
-          ) : (
-            <p className="text-xs text-foreground/80 tracking-wide">
-              You're <span className="font-semibold">{formatINR(remaining)}</span> away from <span className="font-semibold">FREE delivery</span>
-            </p>
-          )}
-          <Progress value={progress} className="h-1.5 mt-2" />
+          <p className="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
+            <Truck className="h-3.5 w-3.5" /> Free shipping across India
+          </p>
         </div>
 
         {/* Items */}
@@ -111,7 +95,7 @@ export function CartDrawer() {
             <div className="grid grid-cols-3 gap-2 px-5 pt-4 text-[10px] text-muted-foreground tracking-wider uppercase">
               <div className="flex flex-col items-center gap-1 text-center">
                 <Truck className="h-3.5 w-3.5" />
-                <span>Free over {formatINR(FREE_SHIPPING_THRESHOLD)}</span>
+                <span>Free Shipping</span>
               </div>
               <div className="flex flex-col items-center gap-1 text-center">
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -130,7 +114,7 @@ export function CartDrawer() {
               </div>
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>Delivery</span>
-                <span className={freeShip ? "text-emerald-700 font-medium" : ""}>{freeShip ? "FREE" : "Calculated at checkout"}</span>
+                <span className="text-emerald-700 font-medium">FREE</span>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-border">
                 <span className="text-sm font-semibold tracking-wide uppercase">Total</span>
@@ -145,7 +129,7 @@ export function CartDrawer() {
                   <Link to="/checkout" onClick={closeCart}>Checkout</Link>
                 </Button>
               </div>
-              <p className="text-[10px] text-muted-foreground text-center tracking-wider">Taxes included. Shipping calculated at checkout.</p>
+              <p className="text-[10px] text-muted-foreground text-center tracking-wider">Taxes included. Free shipping.</p>
             </div>
           </div>
         )}

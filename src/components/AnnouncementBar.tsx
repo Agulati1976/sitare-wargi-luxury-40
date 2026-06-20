@@ -1,5 +1,5 @@
 const messages = [
-  "Free Shipping on orders above ₹1499",
+  "Free Shipping across India",
   "New Festive Collection — Now Live",
   "Flat 10% off your first order — Code: SITARE10",
   "Cash on Delivery available across India",

@@ -42,7 +42,8 @@ export const createRazorpayOrder = createServerFn({ method: "POST" })
     const db = supabaseAdmin;
 
     const subtotal = data.items.reduce((s, i) => s + i.price * i.quantity, 0);
-    const total = subtotal + data.shipping_fee;
+    const shippingFee = 0;
+    const total = subtotal + shippingFee;
     const amountPaise = Math.round(total * 100);
 
     // Find or create customer
@@ -72,7 +73,7 @@ export const createRazorpayOrder = createServerFn({ method: "POST" })
       email: data.email,
       phone: data.shipping.phone,
       subtotal,
-      shipping: data.shipping_fee,
+      shipping: shippingFee,
       total,
       shipping_address: data.shipping,
       billing_address: data.shipping,
