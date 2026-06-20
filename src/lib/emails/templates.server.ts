@@ -136,7 +136,7 @@ function summaryBlock(d: OrderEmailData) {
             </td>
             <td style="padding:18px 0;width:50%;vertical-align:top;">
               <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:${BRAND.muted};margin-bottom:8px;">Payment</div>
-              <div style="font-size:13px;color:${BRAND.primary};">${d.payment_method === "cod" ? "Cash on Delivery" : escape(d.payment_method)}</div>
+              <div style="font-size:13px;color:${BRAND.primary};">${d.payment_method === "cod" ? "Cash on Delivery" : d.payment_method === "razorpay" ? "Paid online (Razorpay)" : escape(d.payment_method)}</div>
             </td>
           </tr>
         </table>
