@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const addressSchema = z.object({
   full_name: z.string().min(1).max(100),
-  phone: z.string().min(7).max(20),
+  phone: z.string().min(2).max(20),
   line1: z.string().min(1).max(200),
   line2: z.string().max(200).optional().nullable(),
   city: z.string().min(1).max(80),
