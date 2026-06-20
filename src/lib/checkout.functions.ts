@@ -36,8 +36,8 @@ export const placeOrder = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin;
 
-    const subtotal = data.items.reduce((s, i) => s + i.price * i.quantity, 0);
-    const total = subtotal + data.shipping_fee;
+    const shippingFee = 0;
+    const total = subtotal + shippingFee;
 
     // Find or create customer
     let customerId: string | null = null;
@@ -65,7 +65,7 @@ export const placeOrder = createServerFn({ method: "POST" })
       email: data.email,
       phone: data.shipping.phone,
       subtotal,
-      shipping: data.shipping_fee,
+      shipping: shippingFee,
       total,
       shipping_address: data.shipping,
       billing_address: data.shipping,
@@ -121,7 +121,7 @@ export const placeOrder = createServerFn({ method: "POST" })
           image_url: i.image_url ?? null,
         })),
         subtotal,
-        shipping_fee: data.shipping_fee,
+        shipping_fee: shippingFee,
         total,
         shipping_address: { ...data.shipping, country: data.shipping.country ?? "India" },
         payment_method: "cod",
