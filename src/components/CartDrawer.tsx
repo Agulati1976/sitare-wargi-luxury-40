@@ -7,10 +7,6 @@ import { useCart, formatINR } from "@/lib/cart";
 export function CartDrawer() {
   const { items, isOpen, setOpen, closeCart, updateQuantity, removeItem, total, count } = useCart();
 
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - total);
-  const progress = Math.min(100, (total / FREE_SHIPPING_THRESHOLD) * 100);
-  const freeShip = remaining === 0 && total > 0;
-
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col gap-0 bg-background">
@@ -22,22 +18,11 @@ export function CartDrawer() {
           </div>
         </SheetHeader>
 
-        {/* Free shipping progress */}
+        {/* Free shipping note */}
         <div className="px-5 py-4 border-b border-border bg-muted/30">
-          {total === 0 ? (
-            <p className="text-xs text-muted-foreground tracking-wide">
-              Add {formatINR(FREE_SHIPPING_THRESHOLD)} to unlock <span className="font-semibold text-foreground">FREE delivery</span>
-            </p>
-          ) : freeShip ? (
-            <p className="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5" /> Congrats! You've unlocked FREE delivery
-            </p>
-          ) : (
-            <p className="text-xs text-foreground/80 tracking-wide">
-              You're <span className="font-semibold">{formatINR(remaining)}</span> away from <span className="font-semibold">FREE delivery</span>
-            </p>
-          )}
-          <Progress value={progress} className="h-1.5 mt-2" />
+          <p className="text-xs font-medium text-emerald-700 flex items-center gap-1.5">
+            <Truck className="h-3.5 w-3.5" /> Free shipping across India
+          </p>
         </div>
 
         {/* Items */}
