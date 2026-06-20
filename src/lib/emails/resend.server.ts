@@ -12,7 +12,7 @@ export type SendEmailInput = {
   bcc?: string | string[];
 };
 
-const DEFAULT_FROM = "Sitare Wargi <hello@sitarewargi.com>";
+const DEFAULT_FROM = "Sitare Wargi <hello@mail.sitarewargi.com>";
 
 export async function sendEmail(input: SendEmailInput): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const apiKey = process.env.RESEND_API_KEY;

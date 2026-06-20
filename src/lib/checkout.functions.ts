@@ -129,8 +129,8 @@ export const placeOrder = createServerFn({ method: "POST" })
       const customer = customerOrderEmail(payload);
       const admin = adminOrderEmail(payload);
       await Promise.allSettled([
-        sendEmail({ to: data.email, subject: customer.subject, html: customer.html, reply_to: "hello@sitarewargi.com" }),
-        sendEmail({ to: "hello@sitarewargi.com", subject: admin.subject, html: admin.html, reply_to: data.email }),
+        sendEmail({ to: data.email, subject: customer.subject, html: customer.html, reply_to: "hello@mail.sitarewargi.com" }),
+        sendEmail({ to: "hello@mail.sitarewargi.com", subject: admin.subject, html: admin.html, reply_to: data.email }),
       ]);
     } catch (e) {
       console.error("[checkout] order emails failed", e);

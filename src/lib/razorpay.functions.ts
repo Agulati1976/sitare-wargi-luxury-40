@@ -203,8 +203,8 @@ export const verifyRazorpayPayment = createServerFn({ method: "POST" })
       const customer = customerOrderEmail(payload);
       const admin = adminOrderEmail(payload);
       await Promise.allSettled([
-        sendEmail({ to: order.email as string, subject: customer.subject, html: customer.html, reply_to: "hello@sitarewargi.com" }),
-        sendEmail({ to: "hello@sitarewargi.com", subject: admin.subject, html: admin.html, reply_to: order.email as string }),
+        sendEmail({ to: order.email as string, subject: customer.subject, html: customer.html, reply_to: "hello@mail.sitarewargi.com" }),
+        sendEmail({ to: "hello@mail.sitarewargi.com", subject: admin.subject, html: admin.html, reply_to: order.email as string }),
       ]);
     } catch (e) {
       console.error("[razorpay] order emails failed", e);
