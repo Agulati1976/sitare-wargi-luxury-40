@@ -36,6 +36,7 @@ export const placeOrder = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin;
 
+    const subtotal = data.items.reduce((s, i) => s + i.price * i.quantity, 0);
     const shippingFee = 0;
     const total = subtotal + shippingFee;
 
