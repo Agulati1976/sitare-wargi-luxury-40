@@ -168,7 +168,7 @@ function ProductPage() {
                 </>
               )}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Inclusive of all taxes. Free Shipping above ₹1499.</p>
+            <p className="text-xs text-muted-foreground mt-1">Inclusive of all taxes. Free Shipping across India.</p>
 
             <div className="mt-5 border-y border-border py-4 space-y-2 text-sm">
               <div className="flex items-center gap-2">
@@ -274,7 +274,7 @@ function ProductPage() {
                   ))}
                 {tab === "shipping" && (
                   <ul className="space-y-2 text-muted-foreground leading-relaxed">
-                    <li>• Free shipping on orders above ₹1499 across India.</li>
+                    <li>• Free shipping across India on all orders.</li>
                     <li>• Standard delivery in 3–5 business days.</li>
                     <li>• Cash on Delivery available.</li>
                     <li>• Easy 7-day returns from delivery date.</li>
