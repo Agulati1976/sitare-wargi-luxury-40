@@ -154,7 +154,7 @@ export const verifyRazorpayPayment = createServerFn({ method: "POST" })
       razorpay_payment_id: data.razorpay_payment_id,
       razorpay_signature: data.razorpay_signature,
       payment_status: "paid",
-      status: "confirmed",
+      status: "paid",
     }).eq("id", data.order_id).eq("razorpay_order_id", data.razorpay_order_id)
       .select("id, order_number, email, phone, total, subtotal, shipping, shipping_address")
       .single();
@@ -163,13 +163,15 @@ export const verifyRazorpayPayment = createServerFn({ method: "POST" })
     // Decrement stock now that payment is confirmed
     const { data: oItems } = await db.from("order_items").select("product_id, variant_id, quantity").eq("order_id", order.id);
     for (const i of oItems ?? []) {
-      if (i.variant_id) {
-        const { data: v } = await db.from("product_variants").select("stock").eq("id", i.variant_id).single();
-        if (v) await db.from("product_variants").update({ stock: Math.max(0, v.stock - i.quantity) }).eq("id", i.variant_id);
-      } else {
-        const { data: p } = await db.from("products").select("stock, track_inventory").eq("id", i.product_id).single();
+      const variantId = i.variant_id as string | null;
+      const productId = i.product_id as string | null;
+      if (variantId) {
+        const { data: v } = await db.from("product_variants").select("stock").eq("id", variantId).single();
+        if (v) await db.from("product_variants").update({ stock: Math.max(0, v.stock - i.quantity) }).eq("id", variantId);
+      } else if (productId) {
+        const { data: p } = await db.from("products").select("stock, track_inventory").eq("id", productId).single();
         if (p && p.track_inventory) {
-          await db.from("products").update({ stock: Math.max(0, p.stock - i.quantity) }).eq("id", i.product_id);
+          await db.from("products").update({ stock: Math.max(0, p.stock - i.quantity) }).eq("id", productId);
         }
       }
     }
