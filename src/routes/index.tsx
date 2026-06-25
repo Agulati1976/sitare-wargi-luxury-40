@@ -85,12 +85,12 @@ const SAMPLE_PRODUCTS: ProductCardData[] = [
 ];
 
 const CATEGORIES = [
-  { slug: "suits", name: "Suits", image: suitsCollection.url },
+  { slug: "nightsuits", name: "Night Suits", image: suitsCollection.url },
   { slug: "co-ord-sets", name: "Co-ord Sets", image: coordsetsCollection.url },
-  { slug: "shirts", name: "Shirts", image: shirtCollection.url },
-  { slug: "dresses", name: "Dresses", image: dressCollection.url },
-  { slug: "kurtis", name: "Kurtis", image: kurtisCollection.url },
-  { slug: "denims", name: "Denims", image: denimsCollection.url },
+  { slug: "tops", name: "Tops", image: dressCollection.url },
+  { slug: "dresses", name: "Dresses", image: shirtCollection.url },
+  { slug: "accessories", name: "Accessories", image: kurtisCollection.url },
+  { slug: "bottoms", name: "Bottom", image: denimsCollection.url },
 ];
 
 function useDbProducts() {
