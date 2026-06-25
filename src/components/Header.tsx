@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Search, ShoppingBag, User, Menu, X } from "lucide-react";
+import { Heart, Search, ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import logoAsset from "@/assets/logo.webp.asset.json";
 import suitsCollection from "@/assets/suits-collection.webp.asset.json";
@@ -11,27 +11,46 @@ import denimsCollection from "@/assets/denims-collection.webp.asset.json";
 import { useCart } from "@/lib/cart";
 
 const mobileCollections = [
-  { slug: "suits", name: "Suits", image: suitsCollection.url },
+  { slug: "nightsuits", name: "Nightsuits", image: kurtisCollection.url },
   { slug: "co-ord-sets", name: "Co-ords", image: coordsetsCollection.url },
-  { slug: "shirts", name: "Shirts", image: shirtCollection.url },
   { slug: "dresses", name: "Dresses", image: dressCollection.url },
-  { slug: "kurtis", name: "Kurtis", image: kurtisCollection.url },
-  { slug: "denims", name: "Denims", image: denimsCollection.url },
+  { slug: "tops", name: "Tops", image: shirtCollection.url },
+  { slug: "bottoms", name: "Bottom", image: denimsCollection.url },
+  { slug: "accessories", name: "Accessories", image: suitsCollection.url },
 ];
 
-const nav = [
-  { label: "New Arrivals", to: "/shop", search: { sort: "new" } },
-  { label: "Suits", to: "/shop/$slug", params: { slug: "suits" } },
-  { label: "Co-ord Sets", to: "/shop/$slug", params: { slug: "co-ord-sets" } },
-  { label: "Shirts", to: "/shop/$slug", params: { slug: "shirts" } },
-  { label: "Dresses", to: "/shop/$slug", params: { slug: "dresses" } },
-  { label: "Kurtis", to: "/shop/$slug", params: { slug: "kurtis" } },
-  { label: "Dupattas", to: "/shop/$slug", params: { slug: "dupattas" } },
+type NavItem =
+  | { label: string; to: string; params?: Record<string, string> }
+  | {
+      label: string;
+      to: string;
+      params?: Record<string, string>;
+      children: { label: string; to: string; params?: Record<string, string> }[];
+    };
+
+const nav: NavItem[] = [
+  { label: "Home", to: "/" },
+  {
+    label: "Womenswear",
+    to: "/shop",
+    children: [
+      { label: "Nightsuits", to: "/shop/$slug", params: { slug: "nightsuits" } },
+      { label: "Co-ords", to: "/shop/$slug", params: { slug: "co-ord-sets" } },
+      { label: "Dresses", to: "/shop/$slug", params: { slug: "dresses" } },
+      { label: "Tops", to: "/shop/$slug", params: { slug: "tops" } },
+      { label: "Bottom", to: "/shop/$slug", params: { slug: "bottoms" } },
+    ],
+  },
+  { label: "Accessories", to: "/shop/$slug", params: { slug: "accessories" } },
+  { label: "Blogs", to: "/blogs" },
+  { label: "About Us", to: "/about-us" },
+  { label: "Contact Us", to: "/contact-us" },
 ];
 
 export function Header() {
   const { count, openCart } = useCart();
   const [open, setOpen] = useState(false);
+  const [mobileSubOpen, setMobileSubOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -81,16 +100,37 @@ export function Header() {
           </div>
 
           <nav className="hidden lg:flex items-center justify-center gap-10 pb-4 -mt-2">
-            {nav.map((item) => (
-              <Link
-                key={item.label}
-                to={item.to as string}
-                params={"params" in item ? (item.params as Record<string, string>) : undefined}
-                className="luxury-link text-[13px] font-medium tracking-[0.12em] uppercase text-foreground/80"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) => {
+              const hasChildren = "children" in item && item.children.length > 0;
+              return (
+                <div key={item.label} className="relative group">
+                  <Link
+                    to={item.to}
+                    params={item.params}
+                    className="luxury-link inline-flex items-center gap-1 text-[13px] font-medium tracking-[0.12em] uppercase text-foreground/80"
+                  >
+                    {item.label}
+                    {hasChildren && <ChevronDown className="h-3 w-3" />}
+                  </Link>
+                  {hasChildren && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                      <div className="bg-white border border-border shadow-lg rounded-sm py-2 min-w-[180px]">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            to={child.to}
+                            params={child.params}
+                            className="block px-4 py-2 text-[12px] tracking-[0.1em] uppercase text-foreground/80 hover:bg-muted hover:text-primary transition-colors"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
         </div>
 
@@ -116,7 +156,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile drawer - rendered outside sticky header to avoid stacking context issues */}
+      {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-[100] lg:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
@@ -127,22 +167,54 @@ export function Header() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex flex-col gap-5">
-              {nav.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to as string}
-                  params={"params" in item ? (item.params as Record<string, string>) : undefined}
-                  onClick={() => setOpen(false)}
-                  className="text-sm font-medium tracking-wider uppercase"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <nav className="flex flex-col gap-1">
+              {nav.map((item) => {
+                const hasChildren = "children" in item && item.children.length > 0;
+                if (!hasChildren) {
+                  return (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      params={item.params}
+                      onClick={() => setOpen(false)}
+                      className="text-sm font-medium tracking-wider uppercase py-2"
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                const isOpen = mobileSubOpen === item.label;
+                return (
+                  <div key={item.label} className="flex flex-col">
+                    <button
+                      onClick={() => setMobileSubOpen(isOpen ? null : item.label)}
+                      className="flex items-center justify-between text-sm font-medium tracking-wider uppercase py-2"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && (
+                      <div className="flex flex-col gap-1 pl-4 pb-2 border-l border-border ml-1">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            to={child.to}
+                            params={child.params}
+                            onClick={() => setOpen(false)}
+                            className="text-[13px] tracking-wider uppercase py-1.5 text-foreground/80"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
               <Link
                 to="/auth"
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium tracking-wider uppercase pt-4 border-t"
+                className="text-sm font-medium tracking-wider uppercase pt-4 mt-2 border-t"
               >
                 Account
               </Link>
