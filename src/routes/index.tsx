@@ -87,8 +87,8 @@ const SAMPLE_PRODUCTS: ProductCardData[] = [
 const CATEGORIES = [
   { slug: "nightsuits", name: "Night Suits", image: suitsCollection.url },
   { slug: "co-ord-sets", name: "Co-ord Sets", image: coordsetsCollection.url },
-  { slug: "tops", name: "Tops", image: dressCollection.url },
-  { slug: "dresses", name: "Dresses", image: shirtCollection.url },
+  { slug: "tops", name: "Tops", image: shirtCollection.url },
+  { slug: "dresses", name: "Dresses", image: dressCollection.url },
   { slug: "accessories", name: "Accessories", image: kurtisCollection.url },
   { slug: "bottoms", name: "Bottom", image: denimsCollection.url },
 ];
