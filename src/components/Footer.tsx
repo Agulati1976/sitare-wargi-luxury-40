@@ -25,11 +25,13 @@ export function Footer() {
           <div>
             <h4 className="font-heading text-base mb-4">Shop</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li><Link to="/shop/$slug" params={{ slug: "suits" }} className="hover:text-primary transition-colors">Suits</Link></li>
+              <li><Link to="/shop" className="hover:text-primary transition-colors">All Collections</Link></li>
+              <li><Link to="/shop/$slug" params={{ slug: "nightsuits" }} className="hover:text-primary transition-colors">Night Suits</Link></li>
               <li><Link to="/shop/$slug" params={{ slug: "co-ord-sets" }} className="hover:text-primary transition-colors">Co-ord Sets</Link></li>
-              <li><Link to="/shop/$slug" params={{ slug: "sarees" }} className="hover:text-primary transition-colors">Sarees</Link></li>
+              <li><Link to="/shop/$slug" params={{ slug: "tops" }} className="hover:text-primary transition-colors">Tops</Link></li>
               <li><Link to="/shop/$slug" params={{ slug: "dresses" }} className="hover:text-primary transition-colors">Dresses</Link></li>
-              <li><Link to="/shop/$slug" params={{ slug: "kurtis" }} className="hover:text-primary transition-colors">Kurtis</Link></li>
+              <li><Link to="/shop/$slug" params={{ slug: "accessories" }} className="hover:text-primary transition-colors">Accessories</Link></li>
+              <li><Link to="/shop/$slug" params={{ slug: "bottoms" }} className="hover:text-primary transition-colors">Bottoms</Link></li>
             </ul>
           </div>
 
