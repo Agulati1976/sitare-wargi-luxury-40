@@ -41,48 +41,8 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const SAMPLE_PRODUCTS: ProductCardData[] = [
-  {
-    id: "s1",
-    name: "Strawberry Embroidered Shirt & Pant Set",
-    slug: "strawberry-shirt-set",
-    price: 2499,
-    compare_at_price: 3499,
-    images: [productStrawberry.url],
-  },
-  {
-    id: "s2",
-    name: "Navy Floral Co-ord Set",
-    slug: "navy-floral-coord",
-    price: 2899,
-    compare_at_price: 3999,
-    images: [productNavy.url],
-  },
-  {
-    id: "s3",
-    name: "Pink Leaf Print Lounge Set",
-    slug: "pink-leaf-set",
-    price: 2299,
-    compare_at_price: 3199,
-    images: [productPink.url],
-  },
-  {
-    id: "s4",
-    name: "Powder Blue Embroidered Shirt",
-    slug: "blue-embroidered-shirt",
-    price: 1999,
-    compare_at_price: 2799,
-    images: [productBlue.url],
-  },
-  {
-    id: "s5",
-    name: "Rose Gold Floral Kurta Set",
-    slug: "rose-gold-kurta",
-    price: 2199,
-    compare_at_price: 2999,
-    images: [productNavy.url],
-  },
-];
+
+
 
 const CATEGORIES = [
   { slug: "nightsuits", name: "Night Suits", image: suitsCollection.url },
