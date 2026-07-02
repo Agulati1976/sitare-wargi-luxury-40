@@ -132,11 +132,7 @@ function HeroCarousel() {
 
 function Home() {
   const { data: dbProducts } = useDbProducts();
-  const products = (
-    dbProducts && dbProducts.length > 0
-      ? dbProducts.map((p) => ({ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }))
-      : SAMPLE_PRODUCTS
-  ) as ProductCardData[];
+  const products = ((dbProducts ?? []).filter((p) => p.images?.length)) as ProductCardData[];
 
   return (
     <SiteLayout>
