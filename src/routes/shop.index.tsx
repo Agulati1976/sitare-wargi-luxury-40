@@ -2,10 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
-import productStrawberry from "@/assets/product-strawberry.webp.asset.json";
-import productNavy from "@/assets/product-navy-floral.webp.asset.json";
-import productPink from "@/assets/product-pink-leaf.webp.asset.json";
-import productBlue from "@/assets/product-blue-embroidered.webp.asset.json";
 
 export const Route = createFileRoute("/shop/")({
   head: () => ({
@@ -19,13 +15,6 @@ export const Route = createFileRoute("/shop/")({
   }),
   component: ShopPage,
 });
-
-const SAMPLES: ProductCardData[] = [
-  { id: "s1", name: "Strawberry Embroidered Set", slug: "strawberry-shirt-set", price: 2499, compare_at_price: 3499, images: [productStrawberry.url] },
-  { id: "s2", name: "Navy Floral Co-ord Set", slug: "navy-floral-coord", price: 2899, compare_at_price: 3999, images: [productNavy.url] },
-  { id: "s3", name: "Pink Leaf Lounge Set", slug: "pink-leaf-set", price: 2299, compare_at_price: 3199, images: [productPink.url] },
-  { id: "s4", name: "Powder Blue Embroidered Shirt", slug: "blue-embroidered-shirt", price: 1999, compare_at_price: 2799, images: [productBlue.url] },
-];
 
 function ShopPage() {
   const { data } = useQuery({
@@ -41,9 +30,7 @@ function ShopPage() {
     },
   });
 
-  const products = (data && data.length > 0
-    ? data.map((p) => ({ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }))
-    : SAMPLES) as ProductCardData[];
+  const products = (data ?? []) as ProductCardData[];
 
   return (
     <>
@@ -53,10 +40,15 @@ function ShopPage() {
         <p className="mt-3 text-sm text-muted-foreground">Every piece, handpicked for you</p>
       </div>
       <div className="w-full px-2 sm:px-3 lg:px-4 py-8">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
-          {products.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        {products.length === 0 ? (
+          <p className="text-center text-muted-foreground py-16">No products available yet.</p>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+            {products.map((p) => <ProductCard key={p.id} product={p} />)}
+          </div>
+        )}
       </div>
     </>
   );
 }
+
