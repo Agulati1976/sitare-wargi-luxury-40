@@ -14,11 +14,10 @@ import {
   PackageCheck,
 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
-import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { ProductCard, PRODUCT_IMAGE_FALLBACK, handleProductImageError, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart, formatINR } from "@/lib/cart";
 import { notify } from "@/lib/notify";
-import productStrawberry from "@/assets/product-strawberry.webp.asset.json";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => ({
@@ -68,25 +67,9 @@ function ProductPage() {
     },
   });
 
-  // Fallback sample if product not found in DB
-  const display =
-    product ??
-    ({
-      id: "sample",
-      name: "Sample Product — connect via Admin",
-      slug,
-      description: "This is a placeholder product. Add real products through the Admin panel.",
-      price: 2499,
-      compare_at_price: 3499,
-      images: [productStrawberry.url],
-      sizes: ["S", "M", "L", "XL"],
-      fabric: "Premium Cotton",
-      care_instructions: "Dry clean only. Iron on reverse.",
-      stock: 10,
-    } as any);
-
-  const images = (display.images?.length ? display.images : [productStrawberry.url]) as string[];
-  const sizes = (display.sizes?.length ? display.sizes : []) as string[];
+  const display = product;
+  const images = (display?.images?.length ? display.images : [PRODUCT_IMAGE_FALLBACK]) as string[];
+  const sizes = (display?.sizes?.length ? display.sizes : []) as string[];
 
   const handleAdd = () => {
     if (sizes.length > 0 && !size) {
@@ -109,6 +92,19 @@ function ProductPage() {
     return (
       <SiteLayout>
         <div className="py-32 text-center text-muted-foreground">Loading…</div>
+      </SiteLayout>
+    );
+
+  if (!display)
+    return (
+      <SiteLayout>
+        <div className="py-32 text-center">
+          <h1 className="font-heading text-3xl mb-3">Product not found</h1>
+          <p className="text-muted-foreground mb-6">This product is no longer available.</p>
+          <Link to="/shop" className="inline-flex border border-foreground px-6 py-3 text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
+            Shop All
+          </Link>
+        </div>
       </SiteLayout>
     );
 
@@ -149,7 +145,7 @@ function ProductPage() {
                 </div>
               )}
               <div className="flex-1 aspect-[3/4] bg-muted overflow-hidden min-w-0">
-                <img src={images[imgIdx]} alt={display.name} loading="eager" decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }} className="h-full w-full object-cover" />
+                <img src={images[imgIdx]} alt={display.name} loading="eager" decoding="async" onError={(e) => { handleProductImageError(e.currentTarget); }} className="h-full w-full object-cover" />
               </div>
             </div>
           </div>
@@ -329,7 +325,7 @@ function ProductPage() {
               {related.slice(0, 10).map((p) => (
                 <ProductCard
                   key={p.id}
-                  product={{ ...p, images: p.images?.length ? p.images : [productStrawberry.url] }}
+                  product={{ ...p, images: p.images?.length ? p.images : [PRODUCT_IMAGE_FALLBACK] }}
                 />
               ))}
             </div>

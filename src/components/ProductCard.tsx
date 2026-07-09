@@ -12,9 +12,17 @@ export type ProductCardData = {
   images: string[];
 };
 
+export const PRODUCT_IMAGE_FALLBACK =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='900' viewBox='0 0 600 900'%3E%3Crect width='600' height='900' fill='%23f7eef0'/%3E%3Cpath d='M180 340h240v220H180z' fill='none' stroke='%23c95f72' stroke-width='10'/%3E%3Ccircle cx='255' cy='420' r='34' fill='%23c95f72' opacity='.35'/%3E%3Cpath d='M210 520l70-80 58 62 34-38 58 56' fill='none' stroke='%23c95f72' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='300' y='620' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='%238b3f4d'%3ESitare Wargi%3C/text%3E%3C/svg%3E";
+
+export function handleProductImageError(image: HTMLImageElement) {
+  image.onerror = null;
+  if (image.src !== PRODUCT_IMAGE_FALLBACK) image.src = PRODUCT_IMAGE_FALLBACK;
+}
+
 export function ProductCard({ product }: { product: ProductCardData }) {
   const { addItem } = useCart();
-  const img = product.images[0] ?? "/placeholder.svg";
+  const img = product.images[0] ?? PRODUCT_IMAGE_FALLBACK;
   const img2 = product.images[1] ?? img;
   const discount = product.compare_at_price && product.compare_at_price > product.price
     ? Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)
@@ -30,7 +38,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             loading="lazy"
             decoding="async"
             sizes="(max-width: 768px) 50vw, 20vw"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }}
+            onError={(e) => { handleProductImageError(e.currentTarget); }}
             className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <img
@@ -39,7 +47,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             loading="lazy"
             decoding="async"
             sizes="(max-width: 768px) 50vw, 20vw"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/placeholder.svg"; }}
+            onError={(e) => { handleProductImageError(e.currentTarget); }}
             className="absolute inset-0 h-full w-full object-cover object-top opacity-0 group-hover:opacity-100 transition-opacity duration-700"
           />
           <button
