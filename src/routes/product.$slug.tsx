@@ -72,6 +72,7 @@ function ProductPage() {
   const sizes = (display?.sizes?.length ? display.sizes : []) as string[];
 
   const handleAdd = () => {
+    if (!display) return;
     if (sizes.length > 0 && !size) {
       notify.error("Select a size", "Please choose a size before adding to bag.");
       return;
