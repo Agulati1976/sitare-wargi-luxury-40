@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { ProductGridSkeleton } from "@/components/ProductGridSkeleton";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/shop/")({
