@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { ProductGridSkeleton } from "@/components/ProductGridSkeleton";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/shop/$slug")({
@@ -24,16 +25,18 @@ const SIZES_ATTR = "(max-width: 768px) 50vw, 20vw";
 function CategoryPage() {
   const { slug } = Route.useParams();
 
-  const { data: category } = useQuery({
+  const categoryQuery = useQuery({
     queryKey: ["category", slug],
     queryFn: async () => {
-      const { data } = await supabase.from("categories").select("*").eq("slug", slug).maybeSingle();
+      const { data, error } = await supabase.from("categories").select("*").eq("slug", slug).maybeSingle();
+      if (error) throw error;
       return data;
     },
   });
+  const category = categoryQuery.data;
 
-  const { data: products } = useQuery({
-    queryKey: ["category-products", slug],
+  const productsQuery = useQuery({
+    queryKey: ["category-products", slug, category?.id],
     queryFn: async () => {
       if (!category?.id) return [];
       const { data, error } = await supabase
@@ -48,7 +51,9 @@ function CategoryPage() {
     enabled: !!category?.id,
   });
 
-  const items = (products ?? []) as ProductCardData[];
+  const items = (productsQuery.data ?? []) as ProductCardData[];
+  const loading = categoryQuery.isPending || (!!category?.id && productsQuery.isPending);
+  const failed = categoryQuery.isError || productsQuery.isError;
 
   const title = category?.name ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
 
@@ -60,7 +65,19 @@ function CategoryPage() {
         {category?.description && <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto">{category.description}</p>}
       </div>
       <div className="w-full px-2 sm:px-3 lg:px-4 py-8">
-        {items.length === 0 ? (
+        {loading ? (
+          <ProductGridSkeleton count={10} />
+        ) : failed ? (
+          <p className="text-center text-muted-foreground py-16">
+            Couldn't load products.{" "}
+            <button
+              onClick={() => { categoryQuery.refetch(); productsQuery.refetch(); }}
+              className="underline"
+            >
+              Retry
+            </button>
+          </p>
+        ) : items.length === 0 ? (
           <p className="text-center text-muted-foreground py-16">No products in this collection yet.</p>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">

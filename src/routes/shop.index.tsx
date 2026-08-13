@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { ProductGridSkeleton } from "@/components/ProductGridSkeleton";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/shop/")({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/shop/")({
 });
 
 function ShopPage() {
-  const { data } = useQuery({
+  const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["shop-products"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -40,7 +41,14 @@ function ShopPage() {
         <p className="mt-3 text-sm text-muted-foreground">Every piece, handpicked for you</p>
       </div>
       <div className="w-full px-2 sm:px-3 lg:px-4 py-8">
-        {products.length === 0 ? (
+        {isPending ? (
+          <ProductGridSkeleton count={10} />
+        ) : isError ? (
+          <p className="text-center text-muted-foreground py-16">
+            Couldn't load products.{" "}
+            <button onClick={() => refetch()} className="underline">Retry</button>
+          </p>
+        ) : products.length === 0 ? (
           <p className="text-center text-muted-foreground py-16">No products available yet.</p>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">

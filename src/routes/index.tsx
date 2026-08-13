@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ArrowRight, Sparkles, Truck, ShieldCheck, RefreshCw } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
+import { ProductGridSkeleton } from "@/components/ProductGridSkeleton";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import heroDesktop from "@/assets/hero-desktop.webp.asset.json";
@@ -131,8 +132,8 @@ function HeroCarousel() {
 }
 
 function Home() {
-  const { data: dbProducts } = useDbProducts();
-  const products = ((dbProducts ?? []).filter((p) => p.images?.length)) as ProductCardData[];
+  const { data: dbProducts, isPending, isError, refetch } = useDbProducts();
+  const products = (dbProducts ?? []) as ProductCardData[];
 
   return (
     <SiteLayout>
@@ -207,13 +208,22 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+          {isPending ? (
+            <ProductGridSkeleton />
+          ) : isError ? (
+            <div className="py-10 text-center text-sm text-muted-foreground">
+              Couldn't load products.{" "}
+              <button onClick={() => refetch()} className="underline">Retry</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p, i) => (
               <div key={p.id} className={i === 4 ? "hidden lg:block" : ""}>
                 <ProductCard product={p} />
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -228,13 +238,22 @@ function Home() {
           />
         </Link>
         <div className="mt-3 px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+          {isPending ? (
+            <ProductGridSkeleton />
+          ) : isError ? (
+            <div className="py-10 text-center text-sm text-muted-foreground">
+              Couldn't load products.{" "}
+              <button onClick={() => refetch()} className="underline">Retry</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p, i) => (
               <div key={`pq-${p.id}`} className={i === 4 ? "hidden lg:block" : ""}>
                 <ProductCard product={p} />
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -247,13 +266,22 @@ function Home() {
           </div>
         </div>
         <div className="px-1 sm:px-2 lg:px-3">
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+          {isPending ? (
+            <ProductGridSkeleton />
+          ) : isError ? (
+            <div className="py-10 text-center text-sm text-muted-foreground">
+              Couldn't load products.{" "}
+              <button onClick={() => refetch()} className="underline">Retry</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
             {products.slice(0, 5).map((p, i) => (
               <div key={`b-${p.id}`} className={i === 4 ? "hidden lg:block" : ""}>
                 <ProductCard product={p} />
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
